@@ -1,0 +1,397 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.sales",
+     "parsedQuery": {
+      "$and": [
+       {
+        "ts": {
+         "$lt": "2026-12-07 22:00:00"
+        }
+       },
+       {
+        "ts": {
+         "$gte": "2026-11-23 22:00:00"
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "E4E1A688",
+     "planCacheShapeHash": "E4E1A688",
+     "planCacheKey": "8D7E4F1D",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "lines": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "ts": {
+           "$lt": "2026-12-07 22:00:00"
+          }
+         },
+         {
+          "ts": {
+           "$gte": "2026-11-23 22:00:00"
+          }
+         }
+        ]
+       },
+       "nss": "ads3102.sales",
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 672,
+     "executionTimeMillis": 278,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 34108,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 672,
+      "executionTimeMillisEstimate": 42,
+      "works": 34109,
+      "advanced": 672,
+      "needTime": 33436,
+      "needYield": 0,
+      "saveState": 9,
+      "restoreState": 8,
+      "isEOF": 1,
+      "transformBy": {
+       "lines": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "ts": {
+           "$lt": "2026-12-07 22:00:00"
+          }
+         },
+         {
+          "ts": {
+           "$gte": "2026-11-23 22:00:00"
+          }
+         }
+        ]
+       },
+       "nReturned": 672,
+       "executionTimeMillisEstimate": 42,
+       "works": 34109,
+       "advanced": 672,
+       "needTime": 33436,
+       "needYield": 0,
+       "saveState": 9,
+       "restoreState": 8,
+       "isEOF": 1,
+       "nss": "ads3102.sales",
+       "direction": "forward",
+       "docsExamined": 34108
+      }
+     }
+    }
+   },
+   "nReturned": 672,
+   "executionTimeMillisEstimate": 49
+  },
+  {
+   "$unwind": {
+    "path": "$lines"
+   },
+   "nReturned": 1285,
+   "executionTimeMillisEstimate": 49
+  },
+  {
+   "$group": {
+    "_id": "$lines.product_id",
+    "name": {
+     "$first": "$lines.name_snapshot"
+    },
+    "units_sold": {
+     "$sum": "$lines.qty"
+    },
+    "$willBeMerged": false
+   },
+   "nReturned": 94,
+   "executionTimeMillisEstimate": 49,
+   "maxAccumulatorMemoryUsageBytes": {
+    "name": 21227,
+    "units_sold": 21056
+   },
+   "totalOutputDataSizeBytes": 30721,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "peakTrackedMemBytes": 43787
+  },
+  {
+   "$set": {
+    "daily_rate": {
+     "$divide": [
+      "$units_sold",
+      {
+       "$const": 14
+      }
+     ]
+    }
+   },
+   "nReturned": 94,
+   "executionTimeMillisEstimate": 49
+  },
+  {
+   "$match": {
+    "daily_rate": {
+     "$gte": 0.3
+    }
+   },
+   "nReturned": 55,
+   "executionTimeMillisEstimate": 49
+  },
+  {
+   "$lookup": {
+    "from": "stock_batches",
+    "as": "stock",
+    "localField": "_id",
+    "foreignField": "product_id",
+    "let": {},
+    "pipeline": [
+     {
+      "$match": {
+       "status": "active"
+      }
+     },
+     {
+      "$group": {
+       "_id": null,
+       "on_hand": {
+        "$sum": "$qty_on_hand"
+       }
+      }
+     }
+    ]
+   },
+   "nReturned": 55,
+   "executionTimeMillisEstimate": 278,
+   "totalDocsExamined": 225170,
+   "totalKeysExamined": 0,
+   "collectionScans": 55,
+   "indexesUsed": []
+  },
+  {
+   "$set": {
+    "on_hand": {
+     "$ifNull": [
+      {
+       "$first": [
+        "$stock.on_hand"
+       ]
+      },
+      {
+       "$const": 0
+      }
+     ]
+    }
+   },
+   "nReturned": 55,
+   "executionTimeMillisEstimate": 278
+  },
+  {
+   "$set": {
+    "days_of_cover": {
+     "$divide": [
+      "$on_hand",
+      "$daily_rate"
+     ]
+    }
+   },
+   "nReturned": 55,
+   "executionTimeMillisEstimate": 278
+  },
+  {
+   "$match": {
+    "days_of_cover": {
+     "$lte": 3
+    }
+   },
+   "nReturned": 7,
+   "executionTimeMillisEstimate": 278
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "days_of_cover": 1,
+     "_id": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 6611,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 7,
+   "executionTimeMillisEstimate": 278,
+   "peakTrackedMemBytes": 6611
+  },
+  {
+   "$project": {
+    "stock": false,
+    "_id": true
+   },
+   "nReturned": 7,
+   "executionTimeMillisEstimate": 278
+  }
+ ],
+ "queryShapeHash": "06B989F78D69A5852FA7B4AD2875F7323609FB1374748393BA0737AC8E61FBF8",
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "sales",
+  "pipeline": [
+   {
+    "$match": {
+     "ts": {
+      "$gte": "2026-11-23 22:00:00",
+      "$lt": "2026-12-07 22:00:00"
+     }
+    }
+   },
+   {
+    "$unwind": "$lines"
+   },
+   {
+    "$group": {
+     "_id": "$lines.product_id",
+     "name": {
+      "$first": "$lines.name_snapshot"
+     },
+     "units_sold": {
+      "$sum": "$lines.qty"
+     }
+    }
+   },
+   {
+    "$set": {
+     "daily_rate": {
+      "$divide": [
+       "$units_sold",
+       14
+      ]
+     }
+    }
+   },
+   {
+    "$match": {
+     "daily_rate": {
+      "$gte": 0.3
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "stock_batches",
+     "localField": "_id",
+     "foreignField": "product_id",
+     "pipeline": [
+      {
+       "$match": {
+        "status": "active"
+       }
+      },
+      {
+       "$group": {
+        "_id": null,
+        "on_hand": {
+         "$sum": "$qty_on_hand"
+        }
+       }
+      }
+     ],
+     "as": "stock"
+    }
+   },
+   {
+    "$set": {
+     "on_hand": {
+      "$ifNull": [
+       {
+        "$first": "$stock.on_hand"
+       },
+       0
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "days_of_cover": {
+      "$divide": [
+       "$on_hand",
+       "$daily_rate"
+      ]
+     }
+    }
+   },
+   {
+    "$match": {
+     "days_of_cover": {
+      "$lte": 3
+     }
+    }
+   },
+   {
+    "$sort": {
+     "days_of_cover": 1,
+     "_id": 1
+    }
+   },
+   {
+    "$project": {
+     "stock": 0
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

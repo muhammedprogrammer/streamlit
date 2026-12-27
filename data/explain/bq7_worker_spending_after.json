@@ -1,0 +1,496 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.worker_ledgers",
+     "parsedQuery": {
+      "week_start": {
+       "$gte": "2026-06-09 00:00:00"
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "6075D423",
+     "planCacheShapeHash": "6075D423",
+     "planCacheKey": "B932C043",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+       "data_source": 1,
+       "totals.cash_loan": 1,
+       "totals.cigarettes": 1,
+       "totals.cleaning_supplies": 1,
+       "totals.phone_credit": 1,
+       "totals.total": 1,
+       "totals.unclear": 1,
+       "week_start": 1,
+       "worker.code": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nss": "ads3102.worker_ledgers",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "ads3102.worker_ledgers",
+        "keyPattern": {
+         "week_start": -1
+        },
+        "indexName": "wl_week_start",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "week_start": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "week_start": [
+          "[new Date(9223372036854775807), new Date(1780963200000)]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 52,
+     "executionTimeMillis": 13,
+     "totalKeysExamined": 52,
+     "totalDocsExamined": 52,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 52,
+      "executionTimeMillisEstimate": 7,
+      "works": 53,
+      "advanced": 52,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 3,
+      "restoreState": 2,
+      "isEOF": 1,
+      "transformBy": {
+       "data_source": 1,
+       "totals.cash_loan": 1,
+       "totals.cigarettes": 1,
+       "totals.cleaning_supplies": 1,
+       "totals.phone_credit": 1,
+       "totals.total": 1,
+       "totals.unclear": 1,
+       "week_start": 1,
+       "worker.code": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nReturned": 52,
+       "executionTimeMillisEstimate": 7,
+       "works": 53,
+       "advanced": 52,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 3,
+       "restoreState": 2,
+       "isEOF": 1,
+       "nss": "ads3102.worker_ledgers",
+       "docsExamined": 52,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 52,
+        "executionTimeMillisEstimate": 7,
+        "works": 53,
+        "advanced": 52,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 2,
+        "isEOF": 1,
+        "nss": "ads3102.worker_ledgers",
+        "keyPattern": {
+         "week_start": -1
+        },
+        "indexName": "wl_week_start",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "week_start": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "week_start": [
+          "[new Date(9223372036854775807), new Date(1780963200000)]"
+         ]
+        },
+        "keysExamined": 52,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 52,
+   "executionTimeMillisEstimate": 12
+  },
+  {
+   "$facet": {
+    "weekly": [
+     {
+      "$internalFacetTeeConsumer": {},
+      "nReturned": 52,
+      "executionTimeMillisEstimate": 12
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "week_start": -1,
+        "worker.code": 1
+       }
+      },
+      "totalDataSizeSortedBytesEstimate": 19334,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 52,
+      "executionTimeMillisEstimate": 12,
+      "peakTrackedMemBytes": 19334
+     },
+     {
+      "$project": {
+       "week_start": true,
+       "data_source": true,
+       "worker": "$worker.code",
+       "total": "$totals.total",
+       "cash_loan": "$totals.cash_loan",
+       "cigarettes": "$totals.cigarettes",
+       "phone_credit": "$totals.phone_credit",
+       "cleaning_supplies": "$totals.cleaning_supplies",
+       "unclear": "$totals.unclear",
+       "_id": false
+      },
+      "nReturned": 52,
+      "executionTimeMillisEstimate": 12
+     },
+     {
+      "$set": {
+       "unclear_share_pct": {
+        "$cond": [
+         {
+          "$gt": [
+           "$total",
+           {
+            "$const": 0
+           }
+          ]
+         },
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$unclear",
+             "$total"
+            ]
+           },
+           {
+            "$const": 100
+           }
+          ]
+         },
+         {
+          "$const": 0
+         }
+        ]
+       }
+      },
+      "nReturned": 52,
+      "executionTimeMillisEstimate": 12
+     }
+    ],
+    "by_worker": [
+     {
+      "$internalFacetTeeConsumer": {},
+      "nReturned": 52,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$group": {
+       "_id": "$worker.code",
+       "weeks": {
+        "$sum": {
+         "$const": 1
+        }
+       },
+       "total": {
+        "$sum": "$totals.total"
+       },
+       "cash_loan": {
+        "$sum": "$totals.cash_loan"
+       },
+       "cigarettes": {
+        "$sum": "$totals.cigarettes"
+       },
+       "phone_credit": {
+        "$sum": "$totals.phone_credit"
+       },
+       "cleaning_supplies": {
+        "$sum": "$totals.cleaning_supplies"
+       },
+       "unclear": {
+        "$sum": "$totals.unclear"
+       },
+       "$willBeMerged": false
+      },
+      "nReturned": 2,
+      "executionTimeMillisEstimate": 0,
+      "maxAccumulatorMemoryUsageBytes": {
+       "weeks": 448,
+       "total": 448,
+       "cash_loan": 448,
+       "cigarettes": 448,
+       "phone_credit": 448,
+       "cleaning_supplies": 448,
+       "unclear": 448
+      },
+      "totalOutputDataSizeBytes": 1242,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 3168
+     },
+     {
+      "$set": {
+       "avg_per_week": {
+        "$divide": [
+         "$total",
+         "$weeks"
+        ]
+       },
+       "unclear_share_pct": {
+        "$cond": [
+         {
+          "$gt": [
+           "$total",
+           {
+            "$const": 0
+           }
+          ]
+         },
+         {
+          "$multiply": [
+           {
+            "$divide": [
+             "$unclear",
+             "$total"
+            ]
+           },
+           {
+            "$const": 100
+           }
+          ]
+         },
+         {
+          "$const": 0
+         }
+        ]
+       }
+      },
+      "nReturned": 2,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "_id": 1
+       }
+      },
+      "totalDataSizeSortedBytesEstimate": 1258,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 2,
+      "executionTimeMillisEstimate": 0,
+      "peakTrackedMemBytes": 1258
+     }
+    ]
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 12
+  }
+ ],
+ "queryShapeHash": "1AAF187818A83A8181AC887D2DD8EFBD4DB7832E901806CFEF5A8408099C92F5",
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "worker_ledgers",
+  "pipeline": [
+   {
+    "$match": {
+     "week_start": {
+      "$gte": "2026-06-09 00:00:00"
+     }
+    }
+   },
+   {
+    "$facet": {
+     "weekly": [
+      {
+       "$sort": {
+        "week_start": -1,
+        "worker.code": 1
+       }
+      },
+      {
+       "$project": {
+        "_id": 0,
+        "week_start": 1,
+        "worker": "$worker.code",
+        "data_source": 1,
+        "total": "$totals.total",
+        "cash_loan": "$totals.cash_loan",
+        "cigarettes": "$totals.cigarettes",
+        "phone_credit": "$totals.phone_credit",
+        "cleaning_supplies": "$totals.cleaning_supplies",
+        "unclear": "$totals.unclear"
+       }
+      },
+      {
+       "$set": {
+        "unclear_share_pct": {
+         "$cond": [
+          {
+           "$gt": [
+            "$total",
+            0
+           ]
+          },
+          {
+           "$multiply": [
+            {
+             "$divide": [
+              "$unclear",
+              "$total"
+             ]
+            },
+            100
+           ]
+          },
+          0
+         ]
+        }
+       }
+      }
+     ],
+     "by_worker": [
+      {
+       "$group": {
+        "_id": "$worker.code",
+        "weeks": {
+         "$sum": 1
+        },
+        "total": {
+         "$sum": "$totals.total"
+        },
+        "cash_loan": {
+         "$sum": "$totals.cash_loan"
+        },
+        "cigarettes": {
+         "$sum": "$totals.cigarettes"
+        },
+        "phone_credit": {
+         "$sum": "$totals.phone_credit"
+        },
+        "cleaning_supplies": {
+         "$sum": "$totals.cleaning_supplies"
+        },
+        "unclear": {
+         "$sum": "$totals.unclear"
+        }
+       }
+      },
+      {
+       "$set": {
+        "avg_per_week": {
+         "$divide": [
+          "$total",
+          "$weeks"
+         ]
+        },
+        "unclear_share_pct": {
+         "$cond": [
+          {
+           "$gt": [
+            "$total",
+            0
+           ]
+          },
+          {
+           "$multiply": [
+            {
+             "$divide": [
+              "$unclear",
+              "$total"
+             ]
+            },
+            100
+           ]
+          },
+          0
+         ]
+        }
+       }
+      },
+      {
+       "$sort": {
+        "_id": 1
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

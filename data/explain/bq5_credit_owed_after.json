@@ -1,0 +1,456 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.credit_accounts",
+     "parsedQuery": {
+      "balance": {
+       "$gt": 0
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "D5BF5E04",
+     "planCacheShapeHash": "D5BF5E04",
+     "planCacheKey": "E21B198C",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "_id": 1,
+       "balance": 1,
+       "data_source": 1,
+       "entries": 1,
+       "oldest_open_charge_date": 1
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nss": "ads3102.credit_accounts",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "ads3102.credit_accounts",
+        "keyPattern": {
+         "balance": 1
+        },
+        "indexName": "ca_balance",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "balance": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "balance": [
+          "(0, inf]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 5,
+     "executionTimeMillis": 18,
+     "totalKeysExamined": 5,
+     "totalDocsExamined": 5,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 5,
+      "executionTimeMillisEstimate": 6,
+      "works": 6,
+      "advanced": 5,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+       "_id": 1,
+       "balance": 1,
+       "data_source": 1,
+       "entries": 1,
+       "oldest_open_charge_date": 1
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nReturned": 5,
+       "executionTimeMillisEstimate": 6,
+       "works": 6,
+       "advanced": 5,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 2,
+       "restoreState": 1,
+       "isEOF": 1,
+       "nss": "ads3102.credit_accounts",
+       "docsExamined": 5,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 5,
+        "executionTimeMillisEstimate": 6,
+        "works": 6,
+        "advanced": 5,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 1,
+        "isEOF": 1,
+        "nss": "ads3102.credit_accounts",
+        "keyPattern": {
+         "balance": 1
+        },
+        "indexName": "ca_balance",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "balance": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "balance": [
+          "(0, inf]"
+         ]
+        },
+        "keysExamined": 5,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 8
+  },
+  {
+   "$set": {
+    "days_open": {
+     "$dateDiff": {
+      "startDate": "$oldest_open_charge_date",
+      "endDate": {
+       "$const": "2026-12-07 00:00:00"
+      },
+      "unit": {
+       "$const": "day"
+      }
+     }
+    },
+    "charges_total": {
+     "$sum": [
+      {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$entries",
+          "as": "this",
+          "cond": {
+           "$eq": [
+            "$$this.type",
+            {
+             "$const": "charge"
+            }
+           ]
+          }
+         }
+        },
+        "as": "this",
+        "in": "$$this.amount"
+       }
+      }
+     ]
+    },
+    "payments_total": {
+     "$sum": [
+      {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$entries",
+          "as": "this",
+          "cond": {
+           "$eq": [
+            "$$this.type",
+            {
+             "$const": "payment"
+            }
+           ]
+          }
+         }
+        },
+        "as": "this",
+        "in": "$$this.amount"
+       }
+      }
+     ]
+    },
+    "last_payment_date": {
+     "$max": [
+      {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$entries",
+          "as": "this",
+          "cond": {
+           "$eq": [
+            "$$this.type",
+            {
+             "$const": "payment"
+            }
+           ]
+          }
+         }
+        },
+        "as": "this",
+        "in": "$$this.date"
+       }
+      }
+     ]
+    }
+   },
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 8
+  },
+  {
+   "$set": {
+    "age_bucket": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$lte": [
+          "$days_open",
+          {
+           "$const": 30
+          }
+         ]
+        },
+        "then": {
+         "$const": "0-30 days"
+        }
+       },
+       {
+        "case": {
+         "$lte": [
+          "$days_open",
+          {
+           "$const": 60
+          }
+         ]
+        },
+        "then": {
+         "$const": "31-60 days"
+        }
+       }
+      ],
+      "default": {
+       "$const": "over 60 days"
+      }
+     }
+    }
+   },
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 8
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "days_open": -1,
+     "_id": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 25860,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 8,
+   "peakTrackedMemBytes": 25860
+  },
+  {
+   "$project": {
+    "balance": true,
+    "oldest_open_charge_date": true,
+    "days_open": true,
+    "age_bucket": true,
+    "charges_total": true,
+    "payments_total": true,
+    "last_payment_date": true,
+    "data_source": true,
+    "customer": "$_id",
+    "_id": false
+   },
+   "nReturned": 5,
+   "executionTimeMillisEstimate": 8
+  }
+ ],
+ "queryShapeHash": "A50A1E62CEA05ECEDACB7FF7F0E9AD462A2F568BAB43D8396893F155D492848A",
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "credit_accounts",
+  "pipeline": [
+   {
+    "$match": {
+     "balance": {
+      "$gt": 0
+     }
+    }
+   },
+   {
+    "$set": {
+     "days_open": {
+      "$dateDiff": {
+       "startDate": "$oldest_open_charge_date",
+       "endDate": "2026-12-07 00:00:00",
+       "unit": "day"
+      }
+     },
+     "charges_total": {
+      "$sum": {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$entries",
+          "cond": {
+           "$eq": [
+            "$$this.type",
+            "charge"
+           ]
+          }
+         }
+        },
+        "in": "$$this.amount"
+       }
+      }
+     },
+     "payments_total": {
+      "$sum": {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$entries",
+          "cond": {
+           "$eq": [
+            "$$this.type",
+            "payment"
+           ]
+          }
+         }
+        },
+        "in": "$$this.amount"
+       }
+      }
+     },
+     "last_payment_date": {
+      "$max": {
+       "$map": {
+        "input": {
+         "$filter": {
+          "input": "$entries",
+          "cond": {
+           "$eq": [
+            "$$this.type",
+            "payment"
+           ]
+          }
+         }
+        },
+        "in": "$$this.date"
+       }
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "age_bucket": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$lte": [
+           "$days_open",
+           30
+          ]
+         },
+         "then": "0-30 days"
+        },
+        {
+         "case": {
+          "$lte": [
+           "$days_open",
+           60
+          ]
+         },
+         "then": "31-60 days"
+        }
+       ],
+       "default": "over 60 days"
+      }
+     }
+    }
+   },
+   {
+    "$sort": {
+     "days_open": -1,
+     "_id": 1
+    }
+   },
+   {
+    "$project": {
+     "customer": "$_id",
+     "_id": 0,
+     "balance": 1,
+     "oldest_open_charge_date": 1,
+     "days_open": 1,
+     "age_bucket": 1,
+     "charges_total": 1,
+     "payments_total": 1,
+     "last_payment_date": 1,
+     "data_source": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

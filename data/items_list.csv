@@ -1,0 +1,115 @@
+﻿item_id,category,brand,name,size,unit,price_low,price_high,purchase_price,is_service,source,source_date,source_url,verified,price_seen,verified_as_of,notes
+ITM-001,cigarettes,,Cigarettes - local segment,20.0,pack,48.0,48.0,,False,Al-Masry Al-Youm (Official List),2026-11-18,https://almasryalyoum.com/news/details/4413446,True,48,2026-11-18,Price shown on the page dated 2026-11-18; local segment representative
+ITM-002,cigarettes,,Cigarettes - mid-tier segment,20.0,pack,88.0,88.0,,False,Al-Masry Al-Youm (Official List),2026-11-18,https://almasryalyoum.com/news/details/4413446,True,88,2026-11-18,Price shown on the page dated 2026-11-18; mid-tier segment representative
+ITM-003,cigarettes,,Cigarettes - premium segment,20.0,pack,109.0,109.0,,False,Al-Masry Al-Youm (Official List),2026-11-18,https://almasryalyoum.com/news/details/4413446,True,109,2026-11-18,Price shown on the page dated 2026-11-18; premium segment representative
+ITM-004,dairy_cheese,Domty,Tetra Pak White Cheese (Feta/Istanbuli),250.0,g,22.0,26.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-005,dairy_cheese,Domty,Tetra Pak White Cheese (Feta/Istanbuli),500.0,g,42.0,48.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-006,dairy_cheese,Domty,Plus Spreadable Cheese Jar,240.0,g,55.0,65.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-007,bakery_snacks,Domty,Domty Sandwich (Cheese/Chocolate),1.0,piece,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Fast-moving impulse item
+ITM-008,bakery_snacks,Domty,Domty Bite Croissant,1.0,piece,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Fast-moving impulse item
+ITM-009,dairy_cheese,Juhayna,Full Cream Milk Carton,1.0,L,47.0,48.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Reference catalog range
+ITM-010,dairy_cheese,Almarai,Full Cream Milk Carton,1.0,L,48.0,50.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Reference catalog range
+ITM-011,dairy_cheese,Juhayna,Bekhero Milk Pouch,450.0,ml,20.0,22.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-012,dairy_cheese,Juhayna,Mix Flavored Milk Carton,200.0,ml,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-013,dairy_cheese,Juhayna,Plain Yogurt Cup,105.0,g,9.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-014,dairy_cheese,Danone,Plain Yogurt Cup,105.0,g,9.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-015,dairy_cheese,Lactel,Rayeb Milk Bottle,220.0,ml,14.0,16.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-016,dairy_cheese,La Vache Qui Rit,Triangle Cheese Pack,8.0,pieces,40.0,45.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-017,dairy_cheese,Abu El Walad,Triangle Cheese Pack,8.0,pieces,32.0,36.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-018,dairy_cheese,Kiri,Square Cheese Pack,6.0,pieces,45.0,50.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-019,dairy_cheese,Kiri,Natural Cheese Tub,450.0,g,124.0,124.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Reference catalog price
+ITM-020,dairy_cheese,Katilo,Vacuum Rumi Cheese Slices,200.0,g,113.0,113.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Reference catalog price
+ITM-021,dairy_cheese,Unbranded / Deli,Aged Rumi Cheese (Loose),250.0,g,75.0,80.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Sold by weight
+ITM-022,dairy_cheese,Unbranded / Deli,Baramili White Cheese (Loose),250.0,g,38.0,42.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Sold by weight
+ITM-023,dairy_cheese,Local Farm,Table Eggs Carton,30.0,eggs,117.0,130.0,,False,Al-Masry Al-Youm (Market Index),2026-11-29,https://almasryalyoum.com/news/details/4423320,True,130,2026-11-29,"Consumer price per carton: red 130 (price_seen), white 120; wholesale figures not recorded"
+ITM-024,frozen_foods,Atyab,Chicken Pane (Normal/Spicy),400.0,g,85.0,95.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-025,frozen_foods,Atyab,Chicken Nuggets,400.0,g,80.0,90.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-026,frozen_foods,Koki,Chicken Strips,400.0,g,85.0,95.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-027,frozen_foods,Halwani Bros,Beef Burger (8 Pieces),400.0,g,75.0,85.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-028,frozen_foods,Halwani Bros,Oriental Sausage (Sogo'),400.0,g,85.0,95.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-029,frozen_foods,Americana,Beef Kofta,400.0,g,80.0,90.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-030,frozen_foods,Faragello,Frozen French Fries,1.0,kg,55.0,65.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-031,frozen_foods,Farm Frites,Frozen French Fries,1.0,kg,65.0,75.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-032,frozen_foods,Basma,Frozen Molokhia,400.0,g,18.0,22.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-033,frozen_foods,Basma,Frozen Mixed Vegetables,400.0,g,22.0,28.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-034,frozen_foods,Sunbulah,Sambousek Pastry Sheets,400.0,g,45.0,55.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-035,frozen_foods,Americana,Frozen Minced Beef,400.0,g,95.0,110.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-036,ice_cream,Friday,Dolce Ice Cream Cone,1.0,piece,15.0,20.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Seasonal variance
+ITM-037,ice_cream,Friday,Mega Stick Ice Cream,1.0,piece,20.0,25.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Seasonal variance
+ITM-038,ice_cream,Nestle,Kimono Ice Cream Sandwich,1.0,piece,15.0,20.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Seasonal variance
+ITM-039,ice_cream,Sultana,Ice Cream Cup,1.0,piece,10.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Deduplicated entry
+ITM-040,ice_cream,Friday,Family Ice Cream Tub,1.0,L,75.0,95.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-041,sweets_snacks,Galaxy,Smooth Milk Chocolate Bar,56.0,g,50.0,62.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Reference catalog range
+ITM-043,sweets_snacks,Cadbury,Bubbly Chocolate Bar,45.0,g,35.0,40.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-044,sweets_snacks,Cadbury,Moro Chocolate Bar,1.0,piece,25.0,30.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-045,sweets_snacks,Mars Inc.,Snickers Single Bar (Imported),50.0,g,35.0,45.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Imported confectionery category
+ITM-046,sweets_snacks,Mars Inc.,Twix Single Bar (Imported),50.0,g,35.0,45.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Imported confectionery category
+ITM-047,sweets_snacks,Ferrero,Kinder Bueno Bar (Imported),43.0,g,45.0,55.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Imported confectionery category
+ITM-048,sweets_snacks,Ferrero,Nutella Hazelnut Spread Jar,200.0,g,135.0,155.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Imported confectionery category
+ITM-049,sweets_snacks,Dream,Wonder Chocolate Spread Jar,350.0,g,119.0,119.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Local alternative to Nutella
+ITM-050,sweets_snacks,Oreo,Sandwich Biscuits Pack,6.0,pieces,15.0,18.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-051,sweets_snacks,Borio,Sandwich Biscuits Pack,4.0,pieces,10.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-052,sweets_snacks,Mandolin,Chocolate Wafer Bar,1.0,piece,10.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-053,sweets_snacks,Todo,Brownie / Cupcake,1.0,piece,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-054,bakery_snacks,Edita,Molto Mini Croissant Bag,1.0,pack,15.0,20.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-055,sweets_snacks,Chipsy,Potato Chips Bag,1.0,pack,10.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-056,sweets_snacks,Tiger,Potato Chips Bag,1.0,pack,10.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-057,sweets_snacks,Windows,Corn Snacks Bag,1.0,pack,5.0,10.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-058,sweets_snacks,Trident,Chewing Gum Pack,1.0,pack,10.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-059,pantry_staples,El Doha,Packaged White Egyptian Rice,1.0,kg,32.0,35.0,,False,El-Watan News (Market Index),2026-12-14,https://elwatannews.com/news/details/8416621,True,34.70,2026-12-14,Index average 34.70 EGP per kg
+ITM-060,pantry_staples,Packaged Local,White Sugar,1.0,kg,34.0,36.0,,False,El-Watan News (Market Index),2026-12-14,https://elwatannews.com/news/details/8416621,True,35.76,2026-12-14,Index average 35.76 EGP per kg
+ITM-061,pantry_staples,El Doha,Packaged Wheat Flour,1.0,kg,27.0,30.0,,False,El-Watan News (Market Index),2026-12-14,https://elwatannews.com/news/details/8416621,True,29.62,2026-12-14,Index average 29.62 EGP per kg
+ITM-062,pantry_staples,El Maleka,Packaged Pasta (Penne/Spaghetti),400.0,g,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,400g retail pack range (index cites 1kg/loose avg ~25.34 EGP; unverified per-pack SKU)
+ITM-063,pantry_staples,Crystal,Sunflower Cooking Oil,1.0,L,100.0,117.0,,False,El-Watan News (Market Index),2026-12-14,https://elwatannews.com/news/details/8416621,True,116.30,2026-12-14,Index average 116.30 EGP per L; range adjusted to cover it
+ITM-064,pantry_staples,Sindi,Mixed Cooking Oil,700.0,ml,50.0,55.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Economy cooking oil tier
+ITM-065,pantry_staples,Rawabi,Vegetable Ghee Can,700.0,g,75.0,85.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-066,pantry_staples,El Arosa,Black Tea Dust Pack,40.0,g,10.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Fast-moving tea SKU
+ITM-067,pantry_staples,El Arosa,Black Tea Dust Pack,250.0,g,55.0,63.0,,False,El-Watan News; Harvest Store,2026-12-14,https://elwatannews.com/news/details/8416621 ; https://harvest-store.com/product/متطلبات-البوفيه,True,63,2026-12-14,El-Watan 251.97 EGP/kg (about 62.99 per 250 g); Harvest Store 63. Range minimum 55 is a hypothesis
+ITM-068,pantry_staples,Lipton,Yellow Label Tea Bags,25.0,bags,35.0,40.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-069,pantry_staples,Nescafe,3-in-1 Instant Coffee Sachet,1.0,sachet,6.0,8.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-070,pantry_staples,Abu Auf,Turkish Coffee Pack,100.0,g,55.0,65.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-071,pantry_staples,Harvest,Tomato Paste Jar,360.0,g,25.0,30.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-072,pantry_staples,Harvest,Canned Fava Beans (Ful),400.0,g,18.0,22.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-073,pantry_staples,El Doha,Packaged Dry Fava Beans,1.0,kg,57.0,65.0,,False,El-Watan News (Market Index),2026-12-14,https://elwatannews.com/news/details/8416621,True,64.95,2026-12-14,Index average 64.95 EGP per kg
+ITM-074,pantry_staples,Sunshine,Canned Tuna Chunks,140.0,g,45.0,65.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-075,pantry_staples,Indomie,Instant Noodles Bag,1.0,pack,10.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-076,pantry_staples,Maggi,Chicken Bouillon Cubes,8.0,cubes,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-077,pantry_staples,Vitrac,Fruit Jam Jar,430.0,g,35.0,42.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-078,pantry_staples,El Rashidi El Mizan,Halawa Plain Box,250.0,g,40.0,50.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-079,pantry_staples,El Rashidi El Mizan,Tahini Jar,250.0,g,45.0,55.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-080,beverages,Spiro Spathis,Soda Can,330.0,ml,15.0,18.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Local beverage brand
+ITM-081,beverages,Pepsi,Carbonated Soda Bottle,1.0,L,25.0,28.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Coca-Cola/7UP
+ITM-082,beverages,Coca-Cola,Carbonated Soda Bottle,1.0,L,25.0,28.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Pepsi/7UP
+ITM-083,beverages,7UP,Carbonated Soda Bottle,1.0,L,25.0,28.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Pepsi/Coca-Cola
+ITM-084,beverages,Juhayna,Fruit Juice Pack,235.0,ml,10.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Beyti
+ITM-085,beverages,Beyti,Tropicana Juice Pack,235.0,ml,10.0,12.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Juhayna
+ITM-086,beverages,Nestle,Pure Life Bottled Water,1.5,L,12.0,15.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Hayat/Dasani
+ITM-087,beverages,Hayat,Bottled Water,600.0,ml,7.0,8.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Small bottle SKU
+ITM-088,beverages,Red Bull,Energy Drink Can,250.0,ml,40.0,45.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Sting
+ITM-089,beverages,Sting,Energy Drink Can,250.0,ml,20.0,22.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Red Bull
+ITM-090,detergents_paper,Ariel,Automatic Laundry Detergent,1.0,kg,75.0,85.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Persil
+ITM-091,detergents_paper,Persil,Automatic Laundry Detergent,1.0,kg,75.0,85.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Ariel
+ITM-092,detergents_paper,Oxi,Automatic Laundry Detergent,2.5,kg,160.0,180.0,,False,Gomla Market Flyer,2026-10-10,,False,,,Reference catalog range
+ITM-093,detergents_paper,Pril,Dishwashing Liquid Bottle,650.0,ml,35.0,45.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Fairy
+ITM-094,detergents_paper,Clorox,Bleach Bottle,1.0,L,25.0,30.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-095,detergents_paper,Dettol,Antiseptic Disinfectant,250.0,ml,55.0,65.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-096,personal_care,Dove,Toilet Soap Bar,125.0,g,25.0,30.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Camay/Lux
+ITM-097,personal_care,Clear,Shampoo Sachet,1.0,sachet,4.0,5.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Sunsilk
+ITM-098,personal_care,Signal,Toothpaste Tube,50.0,ml,22.0,28.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Close-Up
+ITM-099,detergents_paper,Fine,Facial Tissues Box,550.0,sheets,30.0,35.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Zeina
+ITM-100,detergents_paper,Zeina,Kitchen Paper Towel Roll,1.0,roll,25.0,35.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Generic household paper roll
+ITM-101,detergents_paper,Unbranded,Heavy Duty Garbage Bags Roll,1.0,roll,25.0,30.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-102,personal_care,Always,Sanitary Pads Pack,1.0,pack,35.0,45.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Molped
+ITM-103,personal_care,Molfix,Baby Diapers Small Pack,1.0,pack,65.0,80.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Separated from Pampers
+ITM-104,personal_care,Gillette,Blue II Disposable Razor,1.0,piece,15.0,20.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Unverified market range
+ITM-105,store_supplies,Unbranded,Plastic Shopping Bags Bundle,1.0,kg,65.0,75.0,,False,Egyptian Retail Market Estimate,2026-10-15,,False,,,Operational store consumable
+ITM-106,digital_services,Vodafone,Prepaid Scratch Card (15 EGP Tier),1.0,card,15.0,15.0,,True,Ahram Business (NTRA Official),2026-05-06,https://business.ahram.org.eg/News/66282.aspx,True,15,2026-05-06,Verified; yields ~9.1 EGP net credit; commission model
+ITM-107,digital_services,Vodafone,Prepaid Scratch Card (30 EGP Tier),1.0,card,30.0,30.0,,True,Ahram Business (NTRA Official),2026-05-06,https://business.ahram.org.eg/News/66282.aspx,True,30,2026-05-06,Verified; yields ~18.2 EGP net credit; commission model
+ITM-108,digital_services,Orange,Prepaid Scratch Card (15 EGP Tier),1.0,card,15.0,15.0,,True,Ahram Business (NTRA Official),2026-05-06,,False,,,Unverified for this row per review; yields ~9.1 EGP net credit; commission model
+ITM-109,digital_services,Orange,Prepaid Scratch Card (30 EGP Tier),1.0,card,30.0,30.0,,True,Ahram Business (NTRA Official),2026-05-06,,False,,,Unverified for this row per review; yields ~18.2 EGP net credit; commission model
+ITM-110,digital_services,Etisalat (e&),Prepaid Scratch Card (15 EGP Tier),1.0,card,15.0,15.0,,True,Ahram Business (NTRA Official),2026-05-06,,False,,,Unverified for this row per review; yields ~9.1 EGP net credit; commission model
+ITM-111,digital_services,WE,Prepaid Scratch Card (15 EGP Tier),1.0,card,15.0,15.0,,True,Ahram Business (NTRA Official),2026-05-06,,False,,,Unverified for this row per review; yields ~9.1 EGP net credit; commission model
+ITM-112,digital_services,Fawry,Mobile Internet Bundle Top-Up,1.0,tx,15.0,150.0,,True,POS Market Estimate,2026-10-15,,False,,,Variable customer top-up amount; POS commission revenue not product margin
+ITM-113,digital_services,Momken,Mobile Internet Bundle Top-Up,1.0,tx,15.0,150.0,,True,POS Market Estimate,2026-10-15,,False,,,Variable customer top-up amount; POS commission revenue not product margin
+ITM-114,digital_services,Fawry / Momken,Electricity / Gas Prepaid Card Recharge,1.0,tx,50.0,500.0,,True,POS Market Estimate,2026-10-15,,False,,,Variable utility top-up amount; fixed fee/commission model
+ITM-115,digital_services,Cashy / Vodafone Cash,E-Wallet Transfer Service,1.0,tx,5.0,15.0,,True,POS Market Estimate,2026-10-15,,False,,,Transfer fee range; unverified regulatory source

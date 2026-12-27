@@ -1,0 +1,523 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.weekly_closings",
+     "parsedQuery": {
+      "week_start": {
+       "$gte": "2026-06-09 00:00:00"
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "ECC203DA",
+     "planCacheShapeHash": "ECC203DA",
+     "planCacheKey": "451C319E",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+       "channels": 1,
+       "computed.balance_diff": 1,
+       "computed.channels_sum": 1,
+       "computed.purchases_gap": 1,
+       "data_source": 1,
+       "payments.amount": 1,
+       "period_status": 1,
+       "week_start": 1,
+       "written.current_balance": 1,
+       "written.deducted": 1,
+       "written.purchases": 1,
+       "written.remaining_balance": 1,
+       "written.remaining_sales": 1,
+       "written.sales": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nss": "ads3102.weekly_closings",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "ads3102.weekly_closings",
+        "keyPattern": {
+         "week_start": -1
+        },
+        "indexName": "wc_week_start",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "week_start": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "week_start": [
+          "[new Date(9223372036854775807), new Date(1780963200000)]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 26,
+     "executionTimeMillis": 13,
+     "totalKeysExamined": 26,
+     "totalDocsExamined": 26,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 26,
+      "executionTimeMillisEstimate": 9,
+      "works": 27,
+      "advanced": 26,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 3,
+      "restoreState": 2,
+      "isEOF": 1,
+      "transformBy": {
+       "channels": 1,
+       "computed.balance_diff": 1,
+       "computed.channels_sum": 1,
+       "computed.purchases_gap": 1,
+       "data_source": 1,
+       "payments.amount": 1,
+       "period_status": 1,
+       "week_start": 1,
+       "written.current_balance": 1,
+       "written.deducted": 1,
+       "written.purchases": 1,
+       "written.remaining_balance": 1,
+       "written.remaining_sales": 1,
+       "written.sales": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nReturned": 26,
+       "executionTimeMillisEstimate": 9,
+       "works": 27,
+       "advanced": 26,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 3,
+       "restoreState": 2,
+       "isEOF": 1,
+       "nss": "ads3102.weekly_closings",
+       "docsExamined": 26,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 26,
+        "executionTimeMillisEstimate": 9,
+        "works": 27,
+        "advanced": 26,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 2,
+        "isEOF": 1,
+        "nss": "ads3102.weekly_closings",
+        "keyPattern": {
+         "week_start": -1
+        },
+        "indexName": "wc_week_start",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "week_start": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "week_start": [
+          "[new Date(9223372036854775807), new Date(1780963200000)]"
+         ]
+        },
+        "keysExamined": 26,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 26,
+   "executionTimeMillisEstimate": 10
+  },
+  {
+   "$set": {
+    "channels_sum": {
+     "$sum": [
+      {
+       "$map": {
+        "input": {
+         "$objectToArray": [
+          "$channels"
+         ]
+        },
+        "as": "this",
+        "in": "$$this.v"
+       }
+      }
+     ]
+    },
+    "payments_sum": {
+     "$sum": [
+      "$payments.amount"
+     ]
+    }
+   },
+   "nReturned": 26,
+   "executionTimeMillisEstimate": 10
+  },
+  {
+   "$set": {
+    "channels_diff": {
+     "$subtract": [
+      "$channels_sum",
+      "$written.current_balance"
+     ]
+    },
+    "balance_diff": {
+     "$subtract": [
+      {
+       "$add": [
+        "$written.remaining_balance",
+        "$written.current_balance"
+       ]
+      },
+      "$written.sales"
+     ]
+    },
+    "deducted_diff": {
+     "$subtract": [
+      {
+       "$subtract": [
+        "$written.sales",
+        "$written.deducted"
+       ]
+      },
+      "$written.remaining_sales"
+     ]
+    },
+    "purchases_gap": {
+     "$subtract": [
+      "$payments_sum",
+      "$written.purchases"
+     ]
+    }
+   },
+   "nReturned": 26,
+   "executionTimeMillisEstimate": 10
+  },
+  {
+   "$set": {
+    "gap_pct": {
+     "$multiply": [
+      {
+       "$divide": [
+        "$purchases_gap",
+        "$payments_sum"
+       ]
+      },
+      {
+       "$const": 100
+      }
+     ]
+    }
+   },
+   "nReturned": 26,
+   "executionTimeMillisEstimate": 10
+  },
+  {
+   "$set": {
+    "needs_attention": {
+     "$or": [
+      {
+       "$ne": [
+        "$channels_diff",
+        {
+         "$const": 0
+        }
+       ]
+      },
+      {
+       "$ne": [
+        "$balance_diff",
+        {
+         "$const": 0
+        }
+       ]
+      },
+      {
+       "$ne": [
+        "$deducted_diff",
+        {
+         "$const": 0
+        }
+       ]
+      },
+      {
+       "$gt": [
+        {
+         "$abs": [
+          "$gap_pct"
+         ]
+        },
+        {
+         "$const": 2
+        }
+       ]
+      }
+     ]
+    },
+    "stored_matches_recomputed": {
+     "$and": [
+      {
+       "$eq": [
+        "$computed.balance_diff",
+        "$balance_diff"
+       ]
+      },
+      {
+       "$eq": [
+        "$computed.purchases_gap",
+        "$purchases_gap"
+       ]
+      },
+      {
+       "$eq": [
+        "$computed.channels_sum",
+        "$channels_sum"
+       ]
+      }
+     ]
+    }
+   },
+   "nReturned": 26,
+   "executionTimeMillisEstimate": 10
+  },
+  {
+   "$project": {
+    "week_start": true,
+    "data_source": true,
+    "period_status": true,
+    "payments_sum": true,
+    "channels_sum": true,
+    "channels_diff": true,
+    "balance_diff": true,
+    "deducted_diff": true,
+    "purchases_gap": true,
+    "gap_pct": true,
+    "needs_attention": true,
+    "stored_matches_recomputed": true,
+    "sales": "$written.sales",
+    "purchases_written": "$written.purchases",
+    "_id": false
+   },
+   "nReturned": 26,
+   "executionTimeMillisEstimate": 10
+  }
+ ],
+ "queryShapeHash": "203BB0D86625D85D0DC9343D459F144698F996B6F3EAB099569B1B1A6E3446D4",
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "weekly_closings",
+  "pipeline": [
+   {
+    "$match": {
+     "week_start": {
+      "$gte": "2026-06-09 00:00:00"
+     }
+    }
+   },
+   {
+    "$sort": {
+     "week_start": -1
+    }
+   },
+   {
+    "$set": {
+     "channels_sum": {
+      "$sum": {
+       "$map": {
+        "input": {
+         "$objectToArray": "$channels"
+        },
+        "in": "$$this.v"
+       }
+      }
+     },
+     "payments_sum": {
+      "$sum": "$payments.amount"
+     }
+    }
+   },
+   {
+    "$set": {
+     "channels_diff": {
+      "$subtract": [
+       "$channels_sum",
+       "$written.current_balance"
+      ]
+     },
+     "balance_diff": {
+      "$subtract": [
+       {
+        "$add": [
+         "$written.remaining_balance",
+         "$written.current_balance"
+        ]
+       },
+       "$written.sales"
+      ]
+     },
+     "deducted_diff": {
+      "$subtract": [
+       {
+        "$subtract": [
+         "$written.sales",
+         "$written.deducted"
+        ]
+       },
+       "$written.remaining_sales"
+      ]
+     },
+     "purchases_gap": {
+      "$subtract": [
+       "$payments_sum",
+       "$written.purchases"
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "gap_pct": {
+      "$multiply": [
+       {
+        "$divide": [
+         "$purchases_gap",
+         "$payments_sum"
+        ]
+       },
+       100
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "needs_attention": {
+      "$or": [
+       {
+        "$ne": [
+         "$channels_diff",
+         0
+        ]
+       },
+       {
+        "$ne": [
+         "$balance_diff",
+         0
+        ]
+       },
+       {
+        "$ne": [
+         "$deducted_diff",
+         0
+        ]
+       },
+       {
+        "$gt": [
+         {
+          "$abs": "$gap_pct"
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "stored_matches_recomputed": {
+      "$and": [
+       {
+        "$eq": [
+         "$computed.balance_diff",
+         "$balance_diff"
+        ]
+       },
+       {
+        "$eq": [
+         "$computed.purchases_gap",
+         "$purchases_gap"
+        ]
+       },
+       {
+        "$eq": [
+         "$computed.channels_sum",
+         "$channels_sum"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "week_start": 1,
+     "data_source": 1,
+     "period_status": 1,
+     "sales": "$written.sales",
+     "purchases_written": "$written.purchases",
+     "payments_sum": 1,
+     "channels_sum": 1,
+     "channels_diff": 1,
+     "balance_diff": 1,
+     "deducted_diff": 1,
+     "purchases_gap": 1,
+     "gap_pct": 1,
+     "needs_attention": 1,
+     "stored_matches_recomputed": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

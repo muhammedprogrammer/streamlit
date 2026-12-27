@@ -1,0 +1,387 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.price_events",
+     "parsedQuery": {
+      "effective_date": {
+       "$gte": "2025-12-07 00:00:00"
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "C73FC3BE",
+     "planCacheShapeHash": "C73FC3BE",
+     "planCacheKey": "D7BDBCC5",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "effective_date": 1,
+       "new_cost": 1,
+       "new_sell_price": 1,
+       "old_cost": 1,
+       "pct_change": 1,
+       "product_id": 1,
+       "product_name": 1,
+       "sell_price_at_event": 1,
+       "sell_price_updated_at": 1,
+       "status": 1,
+       "supplier_code": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nss": "ads3102.price_events",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "ads3102.price_events",
+        "keyPattern": {
+         "effective_date": -1,
+         "product_id": 1
+        },
+        "indexName": "pe_effective_date",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "effective_date": [],
+         "product_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "effective_date": [
+          "[new Date(9223372036854775807), new Date(1765065600000)]"
+         ],
+         "product_id": [
+          "[MinKey, MaxKey]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 33,
+     "executionTimeMillis": 14,
+     "totalKeysExamined": 33,
+     "totalDocsExamined": 33,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 33,
+      "executionTimeMillisEstimate": 0,
+      "works": 34,
+      "advanced": 33,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 4,
+      "restoreState": 3,
+      "isEOF": 1,
+      "transformBy": {
+       "effective_date": 1,
+       "new_cost": 1,
+       "new_sell_price": 1,
+       "old_cost": 1,
+       "pct_change": 1,
+       "product_id": 1,
+       "product_name": 1,
+       "sell_price_at_event": 1,
+       "sell_price_updated_at": 1,
+       "status": 1,
+       "supplier_code": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nReturned": 33,
+       "executionTimeMillisEstimate": 0,
+       "works": 34,
+       "advanced": 33,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 4,
+       "restoreState": 3,
+       "isEOF": 1,
+       "nss": "ads3102.price_events",
+       "docsExamined": 33,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 33,
+        "executionTimeMillisEstimate": 0,
+        "works": 34,
+        "advanced": 33,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 4,
+        "restoreState": 3,
+        "isEOF": 1,
+        "nss": "ads3102.price_events",
+        "keyPattern": {
+         "effective_date": -1,
+         "product_id": 1
+        },
+        "indexName": "pe_effective_date",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "effective_date": [],
+         "product_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "effective_date": [
+          "[new Date(9223372036854775807), new Date(1765065600000)]"
+         ],
+         "product_id": [
+          "[MinKey, MaxKey]"
+         ]
+        },
+        "keysExamined": 33,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 33,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$lookup": {
+    "from": "products",
+    "as": "p",
+    "localField": "product_id",
+    "foreignField": "_id",
+    "unwinding": {
+     "preserveNullAndEmptyArrays": false
+    }
+   },
+   "nReturned": 33,
+   "executionTimeMillisEstimate": 13,
+   "totalDocsExamined": 33,
+   "totalKeysExamined": 33,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ]
+  },
+  {
+   "$project": {
+    "product_id": true,
+    "product_name": true,
+    "supplier_code": true,
+    "effective_date": true,
+    "old_cost": true,
+    "new_cost": true,
+    "pct_change": true,
+    "status": true,
+    "sell_price_at_event": true,
+    "new_sell_price": true,
+    "still_selling_at_old_price": {
+     "$eq": [
+      "$status",
+      {
+       "$const": "open"
+      }
+     ]
+    },
+    "margin_if_price_unchanged": {
+     "$subtract": [
+      "$sell_price_at_event",
+      "$new_cost"
+     ]
+    },
+    "days_open": {
+     "$cond": [
+      {
+       "$eq": [
+        "$status",
+        {
+         "$const": "open"
+        }
+       ]
+      },
+      {
+       "$dateDiff": {
+        "startDate": "$effective_date",
+        "endDate": {
+         "$const": "2026-12-07 00:00:00"
+        },
+        "unit": {
+         "$const": "day"
+        }
+       }
+      },
+      {
+       "$const": null
+      }
+     ]
+    },
+    "days_to_reprice": {
+     "$cond": [
+      {
+       "$eq": [
+        "$status",
+        {
+         "$const": "updated"
+        }
+       ]
+      },
+      {
+       "$dateDiff": {
+        "startDate": "$effective_date",
+        "endDate": "$sell_price_updated_at",
+        "unit": {
+         "$const": "day"
+        }
+       }
+      },
+      {
+       "$const": null
+      }
+     ]
+    },
+    "current_price": "$p.current_price",
+    "current_cost": "$p.current_cost",
+    "_id": false
+   },
+   "nReturned": 33,
+   "executionTimeMillisEstimate": 13
+  }
+ ],
+ "queryShapeHash": "A3EFB01587E2379E02B33D29F46FF4E54293B74B207DDA6502ADE01BD3849A52",
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "price_events",
+  "pipeline": [
+   {
+    "$match": {
+     "effective_date": {
+      "$gte": "2025-12-07 00:00:00"
+     }
+    }
+   },
+   {
+    "$sort": {
+     "effective_date": -1,
+     "product_id": 1
+    }
+   },
+   {
+    "$lookup": {
+     "from": "products",
+     "localField": "product_id",
+     "foreignField": "_id",
+     "as": "p"
+    }
+   },
+   {
+    "$unwind": "$p"
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "product_id": 1,
+     "product_name": 1,
+     "supplier_code": 1,
+     "effective_date": 1,
+     "old_cost": 1,
+     "new_cost": 1,
+     "pct_change": 1,
+     "status": 1,
+     "sell_price_at_event": 1,
+     "new_sell_price": 1,
+     "still_selling_at_old_price": {
+      "$eq": [
+       "$status",
+       "open"
+      ]
+     },
+     "margin_if_price_unchanged": {
+      "$subtract": [
+       "$sell_price_at_event",
+       "$new_cost"
+      ]
+     },
+     "days_open": {
+      "$cond": [
+       {
+        "$eq": [
+         "$status",
+         "open"
+        ]
+       },
+       {
+        "$dateDiff": {
+         "startDate": "$effective_date",
+         "endDate": "2026-12-07 00:00:00",
+         "unit": "day"
+        }
+       },
+       null
+      ]
+     },
+     "days_to_reprice": {
+      "$cond": [
+       {
+        "$eq": [
+         "$status",
+         "updated"
+        ]
+       },
+       {
+        "$dateDiff": {
+         "startDate": "$effective_date",
+         "endDate": "$sell_price_updated_at",
+         "unit": "day"
+        }
+       },
+       null
+      ]
+     },
+     "current_price": "$p.current_price",
+     "current_cost": "$p.current_cost"
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

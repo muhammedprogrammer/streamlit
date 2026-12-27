@@ -1,0 +1,10 @@
+bq,pipeline,collection,collection_docs,index,stage_before,stage_after,keys_before,keys_after,docs_before,docs_after,returned_before,returned_after,explain_ms_before,explain_ms_after,median_ms_before,median_ms_after,lookup_after,same_result
+BQ1,bq1_cost_increases,price_events,70,pe_effective_date,COLLSCAN,IXSCAN,0,33,70,33,33,33,9,14,6.8,6.2,,True
+BQ2,bq2_speed_vs_margin,sales,34108,sales_ts,COLLSCAN,IXSCAN,0,4179,34108,4179,4179,4179,80,41,46.8,28.6,,True
+BQ3,bq3_running_out,sales,34108,"sales_ts, sb_product_status",COLLSCAN,IXSCAN,0,672,34108,672,672,672,278,49,312.1,18.2,,True
+BQ4,bq4_exchange_candidates,stock_batches,4094,"sb_status_qty, sales_ts",COLLSCAN,IXSCAN,0,162,4094,162,101,101,4944,805,4235.4,673.1,,True
+BQ5,bq5_credit_owed,credit_accounts,8,ca_balance,COLLSCAN,IXSCAN,0,5,8,5,5,5,1,18,1.5,2.9,,True
+BQ6,bq6_weekly_reconciliation,weekly_closings,104,wc_week_start,COLLSCAN,IXSCAN,0,26,104,26,26,26,2,13,3.2,2.5,,True
+BQ7,bq7_worker_spending,worker_ledgers,208,wl_week_start,COLLSCAN,IXSCAN,0,52,208,52,52,52,2,13,2.2,3.8,,True
+BQ8,bq8_payments_by_payee,weekly_closings,104,wc_week_start,COLLSCAN,IXSCAN,0,13,104,13,13,13,2,7,4.0,3.1,,True
+BQ9,bq9_busy_times,sales,34108,sales_ts_total,COLLSCAN,IXSCAN (covered),0,8418,34108,0,98,98,62,43,87.5,38.9,,True

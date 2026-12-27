@@ -1,0 +1,649 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.sales",
+     "parsedQuery": {
+      "$and": [
+       {
+        "ts": {
+         "$lt": "2026-12-07 22:00:00"
+        }
+       },
+       {
+        "ts": {
+         "$gte": "2026-09-07 21:00:00"
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "E4E1A688",
+     "planCacheShapeHash": "E4E1A688",
+     "planCacheKey": "8D7E4F1D",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "lines": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "ts": {
+           "$lt": "2026-12-07 22:00:00"
+          }
+         },
+         {
+          "ts": {
+           "$gte": "2026-09-07 21:00:00"
+          }
+         }
+        ]
+       },
+       "nss": "ads3102.sales",
+       "direction": "forward"
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 4179,
+     "executionTimeMillis": 80,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 34108,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 4179,
+      "executionTimeMillisEstimate": 24,
+      "works": 34109,
+      "advanced": 4179,
+      "needTime": 29929,
+      "needYield": 0,
+      "saveState": 12,
+      "restoreState": 11,
+      "isEOF": 1,
+      "transformBy": {
+       "lines": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "COLLSCAN",
+       "filter": {
+        "$and": [
+         {
+          "ts": {
+           "$lt": "2026-12-07 22:00:00"
+          }
+         },
+         {
+          "ts": {
+           "$gte": "2026-09-07 21:00:00"
+          }
+         }
+        ]
+       },
+       "nReturned": 4179,
+       "executionTimeMillisEstimate": 24,
+       "works": 34109,
+       "advanced": 4179,
+       "needTime": 29929,
+       "needYield": 0,
+       "saveState": 12,
+       "restoreState": 11,
+       "isEOF": 1,
+       "nss": "ads3102.sales",
+       "direction": "forward",
+       "docsExamined": 34108
+      }
+     }
+    }
+   },
+   "nReturned": 4179,
+   "executionTimeMillisEstimate": 68
+  },
+  {
+   "$unwind": {
+    "path": "$lines"
+   },
+   "nReturned": 7856,
+   "executionTimeMillisEstimate": 75
+  },
+  {
+   "$group": {
+    "_id": "$lines.product_id",
+    "name": {
+     "$first": "$lines.name_snapshot"
+    },
+    "category": {
+     "$first": "$lines.category_code"
+    },
+    "units": {
+     "$sum": "$lines.qty"
+    },
+    "revenue": {
+     "$sum": {
+      "$multiply": [
+       "$lines.qty",
+       "$lines.unit_price"
+      ]
+     }
+    },
+    "gross_margin": {
+     "$sum": {
+      "$multiply": [
+       "$lines.qty",
+       {
+        "$subtract": [
+         "$lines.unit_price",
+         "$lines.unit_cost"
+        ]
+       }
+      ]
+     }
+    },
+    "$willBeMerged": false
+   },
+   "nReturned": 103,
+   "executionTimeMillisEstimate": 78,
+   "maxAccumulatorMemoryUsageBytes": {
+    "name": 23266,
+    "category": 19425,
+    "units": 23072,
+    "revenue": 23072,
+    "gross_margin": 23072
+   },
+   "totalOutputDataSizeBytes": 45678,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "peakTrackedMemBytes": 113555
+  },
+  {
+   "$set": {
+    "margin_per_unit": {
+     "$divide": [
+      "$gross_margin",
+      "$units"
+     ]
+    }
+   },
+   "nReturned": 103,
+   "executionTimeMillisEstimate": 78
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "units": -1,
+     "_id": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 80286,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 103,
+   "executionTimeMillisEstimate": 78,
+   "peakTrackedMemBytes": 80286
+  },
+  {
+   "$group": {
+    "_id": {
+     "$const": null
+    },
+    "items": {
+     "$push": "$$ROOT"
+    },
+    "n_products": {
+     "$sum": {
+      "$const": 1
+     }
+    },
+    "$willBeMerged": false
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 78,
+   "maxAccumulatorMemoryUsageBytes": {
+    "items": 73862,
+    "n_products": 224
+   },
+   "totalOutputDataSizeBytes": 74003,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "peakTrackedMemBytes": 74102
+  },
+  {
+   "$unwind": {
+    "path": "$items",
+    "includeArrayIndex": "rank0"
+   },
+   "nReturned": 103,
+   "executionTimeMillisEstimate": 78
+  },
+  {
+   "$replaceRoot": {
+    "newRoot": {
+     "$mergeObjects": [
+      "$items",
+      {
+       "rank": {
+        "$add": [
+         "$rank0",
+         {
+          "$const": 1
+         }
+        ]
+       },
+       "n_products": "$n_products"
+      }
+     ]
+    }
+   },
+   "nReturned": 103,
+   "executionTimeMillisEstimate": 78
+  },
+  {
+   "$set": {
+    "speed": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$lte": [
+          "$rank",
+          {
+           "$divide": [
+            "$n_products",
+            {
+             "$const": 3
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "fast"
+        }
+       },
+       {
+        "case": {
+         "$gt": [
+          "$rank",
+          {
+           "$multiply": [
+            "$n_products",
+            {
+             "$const": 0.6666666666666666
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "slow"
+        }
+       }
+      ],
+      "default": {
+       "$const": "medium"
+      }
+     }
+    }
+   },
+   "nReturned": 103,
+   "executionTimeMillisEstimate": 78
+  },
+  {
+   "$facet": {
+    "products": [
+     {
+      "$internalFacetTeeConsumer": {},
+      "nReturned": 103,
+      "executionTimeMillisEstimate": 78
+     },
+     {
+      "$project": {
+       "n_products": false,
+       "_id": true
+      },
+      "nReturned": 103,
+      "executionTimeMillisEstimate": 78
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "gross_margin": -1,
+        "_id": 1
+       }
+      },
+      "totalDataSizeSortedBytesEstimate": 80286,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 103,
+      "executionTimeMillisEstimate": 78,
+      "peakTrackedMemBytes": 80286
+     }
+    ],
+    "categories": [
+     {
+      "$internalFacetTeeConsumer": {},
+      "nReturned": 103,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$group": {
+       "_id": "$category",
+       "units": {
+        "$sum": "$units"
+       },
+       "revenue": {
+        "$sum": "$revenue"
+       },
+       "gross_margin": {
+        "$sum": "$gross_margin"
+       },
+       "$willBeMerged": false
+      },
+      "nReturned": 11,
+      "executionTimeMillisEstimate": 0,
+      "maxAccumulatorMemoryUsageBytes": {
+       "units": 2464,
+       "revenue": 2464,
+       "gross_margin": 2464
+      },
+      "totalOutputDataSizeBytes": 3538,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 7795
+     },
+     {
+      "$set": {
+       "margin_pct": {
+        "$multiply": [
+         {
+          "$divide": [
+           "$gross_margin",
+           "$revenue"
+          ]
+         },
+         {
+          "$const": 100
+         }
+        ]
+       }
+      },
+      "nReturned": 11,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "gross_margin": -1,
+        "_id": 1
+       }
+      },
+      "totalDataSizeSortedBytesEstimate": 5349,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 11,
+      "executionTimeMillisEstimate": 0,
+      "peakTrackedMemBytes": 5349
+     }
+    ]
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 78
+  }
+ ],
+ "queryShapeHash": "DDF64C7778BF12126EE43D1F44F6682559E21E3A8A4A54D2D4AA29E4D66976DB",
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "sales",
+  "pipeline": [
+   {
+    "$match": {
+     "ts": {
+      "$gte": "2026-09-07 21:00:00",
+      "$lt": "2026-12-07 22:00:00"
+     }
+    }
+   },
+   {
+    "$unwind": "$lines"
+   },
+   {
+    "$group": {
+     "_id": "$lines.product_id",
+     "name": {
+      "$first": "$lines.name_snapshot"
+     },
+     "category": {
+      "$first": "$lines.category_code"
+     },
+     "units": {
+      "$sum": "$lines.qty"
+     },
+     "revenue": {
+      "$sum": {
+       "$multiply": [
+        "$lines.qty",
+        "$lines.unit_price"
+       ]
+      }
+     },
+     "gross_margin": {
+      "$sum": {
+       "$multiply": [
+        "$lines.qty",
+        {
+         "$subtract": [
+          "$lines.unit_price",
+          "$lines.unit_cost"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "$set": {
+     "margin_per_unit": {
+      "$divide": [
+       "$gross_margin",
+       "$units"
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "units": -1,
+     "_id": 1
+    }
+   },
+   {
+    "$group": {
+     "_id": null,
+     "items": {
+      "$push": "$$ROOT"
+     },
+     "n_products": {
+      "$sum": 1
+     }
+    }
+   },
+   {
+    "$unwind": {
+     "path": "$items",
+     "includeArrayIndex": "rank0"
+    }
+   },
+   {
+    "$replaceRoot": {
+     "newRoot": {
+      "$mergeObjects": [
+       "$items",
+       {
+        "rank": {
+         "$add": [
+          "$rank0",
+          1
+         ]
+        },
+        "n_products": "$n_products"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "speed": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$lte": [
+           "$rank",
+           {
+            "$divide": [
+             "$n_products",
+             3
+            ]
+           }
+          ]
+         },
+         "then": "fast"
+        },
+        {
+         "case": {
+          "$gt": [
+           "$rank",
+           {
+            "$multiply": [
+             "$n_products",
+             {
+              "$divide": [
+               2,
+               3
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         "then": "slow"
+        }
+       ],
+       "default": "medium"
+      }
+     }
+    }
+   },
+   {
+    "$facet": {
+     "products": [
+      {
+       "$project": {
+        "n_products": 0
+       }
+      },
+      {
+       "$sort": {
+        "gross_margin": -1,
+        "_id": 1
+       }
+      }
+     ],
+     "categories": [
+      {
+       "$group": {
+        "_id": "$category",
+        "units": {
+         "$sum": "$units"
+        },
+        "revenue": {
+         "$sum": "$revenue"
+        },
+        "gross_margin": {
+         "$sum": "$gross_margin"
+        }
+       }
+      },
+      {
+       "$set": {
+        "margin_pct": {
+         "$multiply": [
+          {
+           "$divide": [
+            "$gross_margin",
+            "$revenue"
+           ]
+          },
+          100
+         ]
+        }
+       }
+      },
+      {
+       "$sort": {
+        "gross_margin": -1,
+        "_id": 1
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

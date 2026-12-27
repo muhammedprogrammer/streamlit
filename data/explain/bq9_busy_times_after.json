@@ -1,0 +1,311 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.sales",
+     "parsedQuery": {
+      "$and": [
+       {
+        "ts": {
+         "$lt": "2026-12-07 22:00:00"
+        }
+       },
+       {
+        "ts": {
+         "$gte": "2026-06-08 21:00:00"
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "3074DA02",
+     "planCacheShapeHash": "3074DA02",
+     "planCacheKey": "DE699A4C",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 3,
+       "inputStage": {
+        "stage": "PROJECTION_COVERED",
+        "planNodeId": 2,
+        "transformBy": {
+         "total": true,
+         "ts": true,
+         "_id": false
+        },
+        "inputStage": {
+         "stage": "IXSCAN",
+         "planNodeId": 1,
+         "nss": "ads3102.sales",
+         "keyPattern": {
+          "ts": 1,
+          "total": 1
+         },
+         "indexName": "sales_ts_total",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "ts": [],
+          "total": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "ts": [
+           "[new Date(1780952400000), new Date(1796680800000))"
+          ],
+          "total": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s13 env: { s4 = TimeZoneDatabase(Asia/Vladivostok...America/Moncton) (timeZoneDB) }",
+       "stages": "[3] project [s13 = newObj(\"_id\", s11, \"receipts\", s5, \"revenue\", s12)] \n[3] project [s11 = newObj(\"weekday\", s9, \"hour\", s10), s12 = doubleDoubleSumFinalize(s8)] \n[3] group [s9, s10] [s5 = _internalCount::accumulate(s5, 1), s8 = aggDoubleDoubleSum(s3)] spillSlots[s6, s7] mergingExprs[_internalCount::merge(s6), aggMergeDoubleDoubleSums(s7)] \n[3] project [s9 = \n    let [\n        l3.0 = isoDayOfWeek(s2, TimeZone(name=Africa/Cairo)) \n    ] \n    in \n        if exists(l3.0) \n        then makeOwn(move(l3.0)) \n        elif (typeMatch(s2, 1088) ?: true) \n        then null \n        elif typeMatch(s2, 131712) \n        then Nothing \n        else fail(5157904, \"isoDayOfWeek parameter 'date' must be coercible to date\") \n, s10 = \n    let [\n        l4.0 = hour(s2, TimeZone(name=Africa/Cairo)) \n    ] \n    in \n        if exists(l4.0) \n        then makeOwn(move(l4.0)) \n        elif (typeMatch(s2, 1088) ?: true) \n        then null \n        elif typeMatch(s2, 131712) \n        then Nothing \n        else fail(5157904, \"hour parameter 'date' must be coercible to date\") \n] \n[1] ixseek seekKeyLow = KS(788000019EA90900800A01) seekKeyHigh = KS(78800001A2528557000A01) [s1 = recordId] [s2 = 0, s3 = 1] @\"29727bcf-73ec-43c1-98a6-808694584737\" @\"sales_ts_total\" forward "
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 98,
+     "executionTimeMillis": 43,
+     "totalKeysExamined": 8418,
+     "totalDocsExamined": 0,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 3,
+      "nReturned": 98,
+      "executionTimeMillisEstimate": 26,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 7,
+      "restoreState": 6,
+      "isEOF": 1,
+      "projections": {
+       "13": "newObj(\"_id\", s11, \"receipts\", s5, \"revenue\", s12) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 3,
+       "nReturned": 98,
+       "executionTimeMillisEstimate": 26,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 7,
+       "restoreState": 6,
+       "isEOF": 1,
+       "projections": {
+        "11": "newObj(\"weekday\", s9, \"hour\", s10) ",
+        "12": "doubleDoubleSumFinalize(s8) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 3,
+        "nReturned": 98,
+        "executionTimeMillisEstimate": 26,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 7,
+        "restoreState": 6,
+        "isEOF": 1,
+        "groupBySlots": [
+         9,
+         10
+        ],
+        "expressions": {
+         "5": "_internalCount::accumulate(s5, 1) ",
+         "8": "aggDoubleDoubleSum(s3) ",
+         "initExprs": {
+          "5": null,
+          "8": null,
+          "mergingExprs": {
+           "6": "_internalCount::merge(s6) ",
+           "7": "aggMergeDoubleDoubleSums(s7) "
+          }
+         }
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "peakTrackedMemBytes": 11662,
+        "inputStage": {
+         "stage": "project",
+         "planNodeId": 3,
+         "nReturned": 8418,
+         "executionTimeMillisEstimate": 15,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 7,
+         "restoreState": 6,
+         "isEOF": 1,
+         "projections": {
+          "9": "\n    let [\n        l3.0 = isoDayOfWeek(s2, TimeZone(name=Africa/Cairo)) \n    ] \n    in \n        if exists(l3.0) \n        then makeOwn(move(l3.0)) \n        elif (typeMatch(s2, 1088) ?: true) \n        then null \n        elif typeMatch(s2, 131712) \n        then Nothing \n        else fail(5157904, \"isoDayOfWeek parameter 'date' must be coercible to date\") \n",
+          "10": "\n    let [\n        l4.0 = hour(s2, TimeZone(name=Africa/Cairo)) \n    ] \n    in \n        if exists(l4.0) \n        then makeOwn(move(l4.0)) \n        elif (typeMatch(s2, 1088) ?: true) \n        then null \n        elif typeMatch(s2, 131712) \n        then Nothing \n        else fail(5157904, \"hour parameter 'date' must be coercible to date\") \n"
+         },
+         "inputStage": {
+          "stage": "ixseek",
+          "planNodeId": 1,
+          "nReturned": 8418,
+          "executionTimeMillisEstimate": 0,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 7,
+          "restoreState": 6,
+          "isEOF": 1,
+          "indexName": "sales_ts_total",
+          "keysExamined": 8418,
+          "seeks": 1,
+          "numReads": 8419,
+          "recordIdSlot": 1,
+          "outputSlots": [
+           2,
+           3
+          ],
+          "indexKeysToInclude": "00000000000000000000000000000011",
+          "seekKeyLow": "KS(788000019EA90900800A01) ",
+          "seekKeyHigh": "KS(78800001A2528557000A01) "
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 98,
+   "executionTimeMillisEstimate": 43
+  },
+  {
+   "$project": {
+    "receipts": true,
+    "revenue": true,
+    "weekday": "$_id.weekday",
+    "hour": "$_id.hour",
+    "avg_receipts_per_week": {
+     "$divide": [
+      "$receipts",
+      {
+       "$const": 26
+      }
+     ]
+    },
+    "_id": false
+   },
+   "nReturned": 98,
+   "executionTimeMillisEstimate": 43
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "weekday": 1,
+     "hour": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 43610,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 98,
+   "executionTimeMillisEstimate": 43,
+   "peakTrackedMemBytes": 43610
+  }
+ ],
+ "queryShapeHash": "D4F87FA42E46CA283A58D4601945D761156B3414817B93F7CA16F1042907441B",
+ "peakTrackedMemBytes": 11662,
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "sales",
+  "pipeline": [
+   {
+    "$match": {
+     "ts": {
+      "$gte": "2026-06-08 21:00:00",
+      "$lt": "2026-12-07 22:00:00"
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": {
+      "weekday": {
+       "$isoDayOfWeek": {
+        "date": "$ts",
+        "timezone": "Africa/Cairo"
+       }
+      },
+      "hour": {
+       "$hour": {
+        "date": "$ts",
+        "timezone": "Africa/Cairo"
+       }
+      }
+     },
+     "receipts": {
+      "$sum": 1
+     },
+     "revenue": {
+      "$sum": "$total"
+     }
+    }
+   },
+   {
+    "$project": {
+     "_id": 0,
+     "weekday": "$_id.weekday",
+     "hour": "$_id.hour",
+     "receipts": 1,
+     "revenue": 1,
+     "avg_receipts_per_week": {
+      "$divide": [
+       "$receipts",
+       26
+      ]
+     }
+    }
+   },
+   {
+    "$sort": {
+     "weekday": 1,
+     "hour": 1
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

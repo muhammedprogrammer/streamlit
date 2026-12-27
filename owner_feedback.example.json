@@ -1,0 +1,13 @@
+{
+  "attempts": [
+    {"date": "2026-12-27", "channel": "in person at the shop", "outcome": "owner not there / showed him on my laptop / ..."}
+  ],
+  "feedback": [
+    {
+      "date": "2026-12-27",
+      "channel": "in person",
+      "verbatim": "write the owner's exact words here, in Arabic, as he said them",
+      "english": "your literal English translation (optional)"
+    }
+  ]
+}

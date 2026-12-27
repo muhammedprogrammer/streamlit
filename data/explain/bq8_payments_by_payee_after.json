@@ -1,0 +1,569 @@
+{
+ "explainVersion": "1",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.weekly_closings",
+     "parsedQuery": {
+      "week_start": {
+       "$gte": "2026-09-08 00:00:00"
+      }
+     },
+     "indexFilterSet": false,
+     "queryHash": "DF42C807",
+     "planCacheShapeHash": "DF42C807",
+     "planCacheKey": "967E0DB7",
+     "optimizationTimeMillis": 0,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+       "payments": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nss": "ads3102.weekly_closings",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nss": "ads3102.weekly_closings",
+        "keyPattern": {
+         "week_start": -1
+        },
+        "indexName": "wc_week_start",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "week_start": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "week_start": [
+          "[new Date(9223372036854775807), new Date(1788825600000)]"
+         ]
+        }
+       }
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 13,
+     "executionTimeMillis": 7,
+     "totalKeysExamined": 13,
+     "totalDocsExamined": 13,
+     "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 13,
+      "executionTimeMillisEstimate": 0,
+      "works": 14,
+      "advanced": 13,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+       "payments": 1,
+       "_id": 0
+      },
+      "inputStage": {
+       "stage": "FETCH",
+       "nReturned": 13,
+       "executionTimeMillisEstimate": 0,
+       "works": 14,
+       "advanced": 13,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 2,
+       "restoreState": 1,
+       "isEOF": 1,
+       "nss": "ads3102.weekly_closings",
+       "docsExamined": 13,
+       "alreadyHasObj": 0,
+       "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 13,
+        "executionTimeMillisEstimate": 0,
+        "works": 14,
+        "advanced": 13,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 2,
+        "restoreState": 1,
+        "isEOF": 1,
+        "nss": "ads3102.weekly_closings",
+        "keyPattern": {
+         "week_start": -1
+        },
+        "indexName": "wc_week_start",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "week_start": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "week_start": [
+          "[new Date(9223372036854775807), new Date(1788825600000)]"
+         ]
+        },
+        "keysExamined": 13,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0,
+        "peakTrackedMemBytes": 0
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 13,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$unwind": {
+    "path": "$payments"
+   },
+   "nReturned": 117,
+   "executionTimeMillisEstimate": 0
+  },
+  {
+   "$facet": {
+    "by_payee": [
+     {
+      "$internalFacetTeeConsumer": {},
+      "nReturned": 117,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$group": {
+       "_id": {
+        "label": "$payments.payee_label",
+        "type": "$payments.payee_type"
+       },
+       "amount": {
+        "$sum": "$payments.amount"
+       },
+       "category": {
+        "$first": "$payments.category_code"
+       },
+       "$willBeMerged": false
+      },
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0,
+      "maxAccumulatorMemoryUsageBytes": {
+       "amount": 1792,
+       "category": 1382
+      },
+      "totalOutputDataSizeBytes": 4293,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 4085
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "amount": -1,
+        "_id": 1
+       },
+       "outputSortKeyMetadata": true
+      },
+      "totalDataSizeSortedBytesEstimate": 11947,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0,
+      "peakTrackedMemBytes": 11947
+     },
+     {
+      "$_internalSetWindowFields": {
+       "sortBy": {
+        "amount": -1,
+        "_id": 1
+       },
+       "output": {
+        "total": {
+         "$sum": "$amount",
+         "window": {
+          "documents": [
+           "unbounded",
+           "unbounded"
+          ]
+         }
+        }
+       }
+      },
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0,
+      "maxFunctionMemoryUsageBytes": {
+       "total": 224
+      },
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 9428
+     },
+     {
+      "$set": {
+       "share_pct": {
+        "$multiply": [
+         {
+          "$divide": [
+           "$amount",
+           "$total"
+          ]
+         },
+         {
+          "$const": 100
+         }
+        ]
+       }
+      },
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$project": {
+       "total": false,
+       "_id": true
+      },
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "amount": -1,
+        "_id": 1
+       }
+      },
+      "totalDataSizeSortedBytesEstimate": 12715,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 8,
+      "executionTimeMillisEstimate": 0,
+      "peakTrackedMemBytes": 12715
+     }
+    ],
+    "by_category": [
+     {
+      "$internalFacetTeeConsumer": {},
+      "nReturned": 117,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$group": {
+       "_id": {
+        "$ifNull": [
+         "$payments.category_code",
+         {
+          "$const": "unassigned"
+         }
+        ]
+       },
+       "amount": {
+        "$sum": "$payments.amount"
+       },
+       "$willBeMerged": false
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 0,
+      "maxAccumulatorMemoryUsageBytes": {
+       "amount": 1344
+      },
+      "totalOutputDataSizeBytes": 1460,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 1478
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "amount": -1,
+        "_id": 1
+       },
+       "outputSortKeyMetadata": true
+      },
+      "totalDataSizeSortedBytesEstimate": 4122,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 0,
+      "peakTrackedMemBytes": 4122
+     },
+     {
+      "$_internalSetWindowFields": {
+       "sortBy": {
+        "amount": -1,
+        "_id": 1
+       },
+       "output": {
+        "total": {
+         "$sum": "$amount",
+         "window": {
+          "documents": [
+           "unbounded",
+           "unbounded"
+          ]
+         }
+        }
+       }
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 0,
+      "maxFunctionMemoryUsageBytes": {
+       "total": 224
+      },
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "peakTrackedMemBytes": 3828
+     },
+     {
+      "$set": {
+       "share_pct": {
+        "$multiply": [
+         {
+          "$divide": [
+           "$amount",
+           "$total"
+          ]
+         },
+         {
+          "$const": 100
+         }
+        ]
+       }
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$project": {
+       "total": false,
+       "_id": true
+      },
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 0
+     },
+     {
+      "$sort": {
+       "sortKey": {
+        "amount": -1,
+        "_id": 1
+       }
+      },
+      "totalDataSizeSortedBytesEstimate": 4890,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledBytes": 0,
+      "spilledRecords": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 6,
+      "executionTimeMillisEstimate": 0,
+      "peakTrackedMemBytes": 4890
+     }
+    ]
+   },
+   "nReturned": 1,
+   "executionTimeMillisEstimate": 0
+  }
+ ],
+ "queryShapeHash": "44A0AD2260272366C6507F6CCC43D09E88CDEE46BBADA5E55C99F7614379B79A",
+ "peakTrackedMemBytes": 9652,
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "weekly_closings",
+  "pipeline": [
+   {
+    "$match": {
+     "week_start": {
+      "$gte": "2026-09-08 00:00:00"
+     }
+    }
+   },
+   {
+    "$unwind": "$payments"
+   },
+   {
+    "$facet": {
+     "by_payee": [
+      {
+       "$group": {
+        "_id": {
+         "label": "$payments.payee_label",
+         "type": "$payments.payee_type"
+        },
+        "amount": {
+         "$sum": "$payments.amount"
+        },
+        "category": {
+         "$first": "$payments.category_code"
+        }
+       }
+      },
+      {
+       "$setWindowFields": {
+        "sortBy": {
+         "amount": -1,
+         "_id": 1
+        },
+        "output": {
+         "total": {
+          "$sum": "$amount",
+          "window": {
+           "documents": [
+            "unbounded",
+            "unbounded"
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "$set": {
+        "share_pct": {
+         "$multiply": [
+          {
+           "$divide": [
+            "$amount",
+            "$total"
+           ]
+          },
+          100
+         ]
+        }
+       }
+      },
+      {
+       "$project": {
+        "total": 0
+       }
+      },
+      {
+       "$sort": {
+        "amount": -1,
+        "_id": 1
+       }
+      }
+     ],
+     "by_category": [
+      {
+       "$group": {
+        "_id": {
+         "$ifNull": [
+          "$payments.category_code",
+          "unassigned"
+         ]
+        },
+        "amount": {
+         "$sum": "$payments.amount"
+        }
+       }
+      },
+      {
+       "$setWindowFields": {
+        "sortBy": {
+         "amount": -1,
+         "_id": 1
+        },
+        "output": {
+         "total": {
+          "$sum": "$amount",
+          "window": {
+           "documents": [
+            "unbounded",
+            "unbounded"
+           ]
+          }
+         }
+        }
+       }
+      },
+      {
+       "$set": {
+        "share_pct": {
+         "$multiply": [
+          {
+           "$divide": [
+            "$amount",
+            "$total"
+           ]
+          },
+          100
+         ]
+        }
+       }
+      },
+      {
+       "$project": {
+        "total": 0
+       }
+      },
+      {
+       "$sort": {
+        "amount": -1,
+        "_id": 1
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

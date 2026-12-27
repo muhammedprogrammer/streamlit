@@ -1,0 +1,702 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.stock_batches",
+     "parsedQuery": {
+      "$and": [
+       {
+        "status": {
+         "$eq": "active"
+        }
+       },
+       {
+        "qty_on_hand": {
+         "$gt": 0
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "DED03791",
+     "planCacheShapeHash": "DED03791",
+     "planCacheKey": "1D3CF18B",
+     "optimizationTimeMillis": 2,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 3,
+       "inputStage": {
+        "stage": "COLLSCAN",
+        "planNodeId": 1,
+        "filter": {
+         "$and": [
+          {
+           "status": {
+            "$eq": "active"
+           }
+          },
+          {
+           "qty_on_hand": {
+            "$gt": 0
+           }
+          }
+         ]
+        },
+        "nss": "ads3102.stock_batches",
+        "direction": "forward"
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s21 env: {  }",
+       "stages": "[3] project [s21 = newObj(\"_id\", s17, \"on_hand\", s18, \"stock_value_at_cost\", s19, \"nearest_expiry\", s20, \"supplier_code\", s15)] \n[3] project [s18 = doubleDoubleSumFinalize(s10), s19 = doubleDoubleSumFinalize(s12), s20 = (s14 ?: null)] \n[3] group [s17] [s10 = aggDoubleDoubleSum(s5), s12 = aggDoubleDoubleSum(\n    if ((typeMatch(s5, 1088) ?: true) || (typeMatch(s7, 1088) ?: true)) \n    then null \n    elif (isNumber(s5) && isNumber(s7)) \n    then (s5 * s7) \n    else fail(7157721, \"only numbers are allowed in an $multiply expression\") \n), s14 = min(fillType(s3, 1088, Nothing)), s15 = _internalFirst::accumulate(s15, s6)] spillSlots[s9, s11, s13, s16] mergingExprs[aggMergeDoubleDoubleSums(s9), aggMergeDoubleDoubleSums(s11), min(fillType(s13, 1088, Nothing)), _internalFirst::merge(s16)] \n[3] project [s17 = (s4 ?: null)] \n[1] filter {(traverseF(s8, lambda(l3.0) { ((move(l3.0) == \"active\") ?: false) }, false) && traverseF(s5, lambda(l4.0) { ((move(l4.0) > 0) ?: false) }, false))} \n[1] scan generic [s1 = record, s2 = recordId] [s3 = expiry_date, s4 = product_id, s5 = qty_on_hand, s6 = supplier_code, s7 = unit_cost, s8 = status] @\"543f8f42-9821-4356-b3d9-1aded0419afa\" "
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 101,
+     "executionTimeMillis": 4944,
+     "totalKeysExamined": 0,
+     "totalDocsExamined": 4094,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 3,
+      "nReturned": 101,
+      "executionTimeMillisEstimate": 0,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 6,
+      "restoreState": 5,
+      "isEOF": 1,
+      "projections": {
+       "21": "newObj(\"_id\", s17, \"on_hand\", s18, \"stock_value_at_cost\", s19, \"nearest_expiry\", s20, \"supplier_code\", s15) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 3,
+       "nReturned": 101,
+       "executionTimeMillisEstimate": 0,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 6,
+       "restoreState": 5,
+       "isEOF": 1,
+       "projections": {
+        "18": "doubleDoubleSumFinalize(s10) ",
+        "19": "doubleDoubleSumFinalize(s12) ",
+        "20": "(s14 ?: null) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 3,
+        "nReturned": 101,
+        "executionTimeMillisEstimate": 0,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 6,
+        "restoreState": 5,
+        "isEOF": 1,
+        "groupBySlots": [
+         17
+        ],
+        "expressions": {
+         "10": "aggDoubleDoubleSum(s5) ",
+         "12": "aggDoubleDoubleSum(\n    if ((typeMatch(s5, 1088) ?: true) || (typeMatch(s7, 1088) ?: true)) \n    then null \n    elif (isNumber(s5) && isNumber(s7)) \n    then (s5 * s7) \n    else fail(7157721, \"only numbers are allowed in an $multiply expression\") \n) ",
+         "14": "min(fillType(s3, 1088, Nothing)) ",
+         "15": "_internalFirst::accumulate(s15, s6) ",
+         "initExprs": {
+          "10": null,
+          "12": null,
+          "14": null,
+          "15": null,
+          "mergingExprs": {
+           "9": "aggMergeDoubleDoubleSums(s9) ",
+           "11": "aggMergeDoubleDoubleSums(s11) ",
+           "13": "min(fillType(s13, 1088, Nothing)) ",
+           "16": "_internalFirst::merge(s16) "
+          }
+         }
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "peakTrackedMemBytes": 15215,
+        "inputStage": {
+         "stage": "project",
+         "planNodeId": 3,
+         "nReturned": 162,
+         "executionTimeMillisEstimate": 0,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 6,
+         "restoreState": 5,
+         "isEOF": 1,
+         "projections": {
+          "17": "(s4 ?: null) "
+         },
+         "inputStage": {
+          "stage": "filter",
+          "planNodeId": 1,
+          "nReturned": 162,
+          "executionTimeMillisEstimate": 0,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 6,
+          "restoreState": 5,
+          "isEOF": 1,
+          "numTested": 4094,
+          "filter": "(traverseF(s8, lambda(l3.0) { ((move(l3.0) == \"active\") ?: false) }, false) && traverseF(s5, lambda(l4.0) { ((move(l4.0) > 0) ?: false) }, false)) ",
+          "inputStage": {
+           "stage": "scan",
+           "planNodeId": 1,
+           "nReturned": 4094,
+           "executionTimeMillisEstimate": 0,
+           "opens": 1,
+           "closes": 1,
+           "saveState": 6,
+           "restoreState": 5,
+           "isEOF": 1,
+           "numReads": 4094,
+           "recordSlot": 1,
+           "recordIdSlot": 2,
+           "scanFieldNames": [
+            "expiry_date",
+            "product_id",
+            "qty_on_hand",
+            "supplier_code",
+            "unit_cost",
+            "status"
+           ],
+           "scanFieldSlots": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 1
+  },
+  {
+   "$lookup": {
+    "from": "sales",
+    "as": "recent",
+    "let": {
+     "pid": "$_id"
+    },
+    "pipeline": [
+     {
+      "$match": {
+       "ts": {
+        "$gte": "2026-11-07 22:00:00",
+        "$lt": "2026-12-07 22:00:00"
+       }
+      }
+     },
+     {
+      "$match": {
+       "$expr": {
+        "$in": [
+         "$$pid",
+         "$lines.product_id"
+        ]
+       }
+      }
+     },
+     {
+      "$unwind": "$lines"
+     },
+     {
+      "$match": {
+       "$expr": {
+        "$eq": [
+         "$lines.product_id",
+         "$$pid"
+        ]
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": null,
+       "units": {
+        "$sum": "$lines.qty"
+       }
+      }
+     }
+    ]
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 4921,
+   "totalDocsExamined": 3444908,
+   "totalKeysExamined": 0,
+   "collectionScans": 101,
+   "indexesUsed": []
+  },
+  {
+   "$set": {
+    "units_sold_recent": {
+     "$ifNull": [
+      {
+       "$first": [
+        "$recent.units"
+       ]
+      },
+      {
+       "$const": 0
+      }
+     ]
+    },
+    "days_to_expiry": {
+     "$cond": [
+      {
+       "$ne": [
+        {
+         "$type": [
+          "$nearest_expiry"
+         ]
+        },
+        {
+         "$const": "date"
+        }
+       ]
+      },
+      {
+       "$const": null
+      },
+      {
+       "$dateDiff": {
+        "startDate": {
+         "$const": "2026-12-07 00:00:00"
+        },
+        "endDate": "$nearest_expiry",
+        "unit": {
+         "$const": "day"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 4921
+  },
+  {
+   "$set": {
+    "reason": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$and": [
+          {
+           "$ne": [
+            "$days_to_expiry",
+            {
+             "$const": null
+            }
+           ]
+          },
+          {
+           "$lte": [
+            "$days_to_expiry",
+            {
+             "$const": 30
+            }
+           ]
+          },
+          {
+           "$eq": [
+            "$units_sold_recent",
+            {
+             "$const": 0
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "expiring_and_not_moving"
+        }
+       },
+       {
+        "case": {
+         "$and": [
+          {
+           "$ne": [
+            "$days_to_expiry",
+            {
+             "$const": null
+            }
+           ]
+          },
+          {
+           "$lte": [
+            "$days_to_expiry",
+            {
+             "$const": 30
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "near_expiry"
+        }
+       },
+       {
+        "case": {
+         "$eq": [
+          "$units_sold_recent",
+          {
+           "$const": 0
+          }
+         ]
+        },
+        "then": {
+         "$const": "not_moving"
+        }
+       }
+      ],
+      "default": {
+       "$const": null
+      }
+     }
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 4921
+  },
+  {
+   "$match": {
+    "reason": {
+     "$not": {
+      "$eq": null
+     }
+    }
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 4921
+  },
+  {
+   "$lookup": {
+    "from": "products",
+    "as": "p",
+    "localField": "_id",
+    "foreignField": "_id"
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 4939,
+   "totalDocsExamined": 18,
+   "totalKeysExamined": 18,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ]
+  },
+  {
+   "$set": {
+    "name": {
+     "$first": [
+      "$p.name.en"
+     ]
+    },
+    "category": {
+     "$first": [
+      "$p.category_code"
+     ]
+    }
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 4939
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "stock_value_at_cost": -1,
+     "_id": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 36833,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 4939,
+   "peakTrackedMemBytes": 36833
+  },
+  {
+   "$project": {
+    "recent": false,
+    "p": false,
+    "_id": true
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 4939
+  }
+ ],
+ "queryShapeHash": "BEEBEBFF2EFAEBAC995969713115DAFCFDA082847CF27676FDD856A0246D612C",
+ "peakTrackedMemBytes": 15215,
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "stock_batches",
+  "pipeline": [
+   {
+    "$match": {
+     "status": "active",
+     "qty_on_hand": {
+      "$gt": 0
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": "$product_id",
+     "on_hand": {
+      "$sum": "$qty_on_hand"
+     },
+     "stock_value_at_cost": {
+      "$sum": {
+       "$multiply": [
+        "$qty_on_hand",
+        "$unit_cost"
+       ]
+      }
+     },
+     "nearest_expiry": {
+      "$min": "$expiry_date"
+     },
+     "supplier_code": {
+      "$first": "$supplier_code"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "sales",
+     "let": {
+      "pid": "$_id"
+     },
+     "pipeline": [
+      {
+       "$match": {
+        "ts": {
+         "$gte": "2026-11-07 22:00:00",
+         "$lt": "2026-12-07 22:00:00"
+        }
+       }
+      },
+      {
+       "$match": {
+        "$expr": {
+         "$in": [
+          "$$pid",
+          "$lines.product_id"
+         ]
+        }
+       }
+      },
+      {
+       "$unwind": "$lines"
+      },
+      {
+       "$match": {
+        "$expr": {
+         "$eq": [
+          "$lines.product_id",
+          "$$pid"
+         ]
+        }
+       }
+      },
+      {
+       "$group": {
+        "_id": null,
+        "units": {
+         "$sum": "$lines.qty"
+        }
+       }
+      }
+     ],
+     "as": "recent"
+    }
+   },
+   {
+    "$set": {
+     "units_sold_recent": {
+      "$ifNull": [
+       {
+        "$first": "$recent.units"
+       },
+       0
+      ]
+     },
+     "days_to_expiry": {
+      "$cond": [
+       {
+        "$ne": [
+         {
+          "$type": "$nearest_expiry"
+         },
+         "date"
+        ]
+       },
+       null,
+       {
+        "$dateDiff": {
+         "startDate": "2026-12-07 00:00:00",
+         "endDate": "$nearest_expiry",
+         "unit": "day"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "reason": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$and": [
+           {
+            "$ne": [
+             "$days_to_expiry",
+             null
+            ]
+           },
+           {
+            "$lte": [
+             "$days_to_expiry",
+             30
+            ]
+           },
+           {
+            "$eq": [
+             "$units_sold_recent",
+             0
+            ]
+           }
+          ]
+         },
+         "then": "expiring_and_not_moving"
+        },
+        {
+         "case": {
+          "$and": [
+           {
+            "$ne": [
+             "$days_to_expiry",
+             null
+            ]
+           },
+           {
+            "$lte": [
+             "$days_to_expiry",
+             30
+            ]
+           }
+          ]
+         },
+         "then": "near_expiry"
+        },
+        {
+         "case": {
+          "$eq": [
+           "$units_sold_recent",
+           0
+          ]
+         },
+         "then": "not_moving"
+        }
+       ],
+       "default": null
+      }
+     }
+    }
+   },
+   {
+    "$match": {
+     "reason": {
+      "$ne": null
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "products",
+     "localField": "_id",
+     "foreignField": "_id",
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "name": {
+      "$first": "$p.name.en"
+     },
+     "category": {
+      "$first": "$p.category_code"
+     }
+    }
+   },
+   {
+    "$sort": {
+     "stock_value_at_cost": -1,
+     "_id": 1
+    }
+   },
+   {
+    "$project": {
+     "recent": 0,
+     "p": 0
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}

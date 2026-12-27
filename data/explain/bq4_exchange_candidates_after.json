@@ -1,0 +1,709 @@
+{
+ "explainVersion": "2",
+ "stages": [
+  {
+   "$cursor": {
+    "queryPlanner": {
+     "namespace": "ads3102.stock_batches",
+     "parsedQuery": {
+      "$and": [
+       {
+        "status": {
+         "$eq": "active"
+        }
+       },
+       {
+        "qty_on_hand": {
+         "$gt": 0
+        }
+       }
+      ]
+     },
+     "indexFilterSet": false,
+     "queryHash": "DED03791",
+     "planCacheShapeHash": "DED03791",
+     "planCacheKey": "84C6B63F",
+     "optimizationTimeMillis": 1,
+     "cursorType": "regular",
+     "maxIndexedOrSolutionsReached": false,
+     "maxIndexedAndSolutionsReached": false,
+     "maxScansToExplodeReached": false,
+     "prunedSimilarIndexes": false,
+     "winningPlan": {
+      "isCached": false,
+      "queryPlan": {
+       "stage": "GROUP",
+       "planNodeId": 4,
+       "inputStage": {
+        "stage": "FETCH",
+        "planNodeId": 2,
+        "nss": "ads3102.stock_batches",
+        "inputStage": {
+         "stage": "IXSCAN",
+         "planNodeId": 1,
+         "nss": "ads3102.stock_batches",
+         "keyPattern": {
+          "status": 1,
+          "qty_on_hand": 1
+         },
+         "indexName": "sb_status_qty",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "status": [],
+          "qty_on_hand": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "status": [
+           "[\"active\", \"active\"]"
+          ],
+          "qty_on_hand": [
+           "(0, inf]"
+          ]
+         }
+        }
+       }
+      },
+      "slotBasedPlan": {
+       "slots": "$$RESULT=s25 env: { s5 = {\"status\" : 1, \"qty_on_hand\" : 1} }",
+       "stages": "[4] project [s25 = newObj(\"_id\", s21, \"on_hand\", s22, \"stock_value_at_cost\", s23, \"nearest_expiry\", s24, \"supplier_code\", s19)] \n[4] project [s22 = doubleDoubleSumFinalize(s14), s23 = doubleDoubleSumFinalize(s16), s24 = (s18 ?: null)] \n[4] group [s21] [s14 = aggDoubleDoubleSum(s10), s16 = aggDoubleDoubleSum(\n    if ((typeMatch(s10, 1088) ?: true) || (typeMatch(s12, 1088) ?: true)) \n    then null \n    elif (isNumber(s10) && isNumber(s12)) \n    then (s10 * s12) \n    else fail(7157721, \"only numbers are allowed in an $multiply expression\") \n), s18 = min(fillType(s8, 1088, Nothing)), s19 = _internalFirst::accumulate(s19, s11)] spillSlots[s13, s15, s17, s20] mergingExprs[aggMergeDoubleDoubleSums(s13), aggMergeDoubleDoubleSums(s15), min(fillType(s17, 1088, Nothing)), _internalFirst::merge(s20)] \n[4] project [s21 = (s9 ?: null)] \n[2] fetch s1 = seek, s6 = result, s7 = recordId, s4 = inSnapshotId, s2 = inIndexIdent, s3 = inIndexKey, s5 = inIndexKeyPattern [s8 = expiry_date, s9 = product_id, s10 = qty_on_hand, s11 = supplier_code, s12 = unit_cost] @\"543f8f42-9821-4356-b3d9-1aded0419afa\" \n[1] ixseek seekKeyLow = KS(3C6163746976650029FE) seekKeyHigh = KS(3C6163746976650033FFFFFFFFFFFFFFFFFE) [s3 = indexKey, s1 = recordId, s4 = snapshotId, s2 = indexIdent] [] @\"543f8f42-9821-4356-b3d9-1aded0419afa\" @\"sb_status_qty\" forward "
+      }
+     },
+     "rejectedPlans": []
+    },
+    "executionStats": {
+     "executionSuccess": true,
+     "nReturned": 101,
+     "executionTimeMillis": 805,
+     "totalKeysExamined": 162,
+     "totalDocsExamined": 162,
+     "executionStages": {
+      "stage": "project",
+      "planNodeId": 4,
+      "nReturned": 101,
+      "executionTimeMillisEstimate": 0,
+      "opens": 1,
+      "closes": 1,
+      "saveState": 6,
+      "restoreState": 5,
+      "isEOF": 1,
+      "projections": {
+       "25": "newObj(\"_id\", s21, \"on_hand\", s22, \"stock_value_at_cost\", s23, \"nearest_expiry\", s24, \"supplier_code\", s19) "
+      },
+      "inputStage": {
+       "stage": "project",
+       "planNodeId": 4,
+       "nReturned": 101,
+       "executionTimeMillisEstimate": 0,
+       "opens": 1,
+       "closes": 1,
+       "saveState": 6,
+       "restoreState": 5,
+       "isEOF": 1,
+       "projections": {
+        "22": "doubleDoubleSumFinalize(s14) ",
+        "23": "doubleDoubleSumFinalize(s16) ",
+        "24": "(s18 ?: null) "
+       },
+       "inputStage": {
+        "stage": "group",
+        "planNodeId": 4,
+        "nReturned": 101,
+        "executionTimeMillisEstimate": 0,
+        "opens": 1,
+        "closes": 1,
+        "saveState": 6,
+        "restoreState": 5,
+        "isEOF": 1,
+        "groupBySlots": [
+         21
+        ],
+        "expressions": {
+         "14": "aggDoubleDoubleSum(s10) ",
+         "16": "aggDoubleDoubleSum(\n    if ((typeMatch(s10, 1088) ?: true) || (typeMatch(s12, 1088) ?: true)) \n    then null \n    elif (isNumber(s10) && isNumber(s12)) \n    then (s10 * s12) \n    else fail(7157721, \"only numbers are allowed in an $multiply expression\") \n) ",
+         "18": "min(fillType(s8, 1088, Nothing)) ",
+         "19": "_internalFirst::accumulate(s19, s11) ",
+         "initExprs": {
+          "14": null,
+          "16": null,
+          "18": null,
+          "19": null,
+          "mergingExprs": {
+           "13": "aggMergeDoubleDoubleSums(s13) ",
+           "15": "aggMergeDoubleDoubleSums(s15) ",
+           "17": "min(fillType(s17, 1088, Nothing)) ",
+           "20": "_internalFirst::merge(s20) "
+          }
+         }
+        },
+        "usedDisk": false,
+        "spills": 0,
+        "spilledBytes": 0,
+        "spilledRecords": 0,
+        "spilledDataStorageSize": 0,
+        "peakTrackedMemBytes": 15394,
+        "inputStage": {
+         "stage": "project",
+         "planNodeId": 4,
+         "nReturned": 162,
+         "executionTimeMillisEstimate": 0,
+         "opens": 1,
+         "closes": 1,
+         "saveState": 6,
+         "restoreState": 5,
+         "isEOF": 1,
+         "projections": {
+          "21": "(s9 ?: null) "
+         },
+         "inputStage": {
+          "stage": "fetch",
+          "planNodeId": 2,
+          "nReturned": 162,
+          "executionTimeMillisEstimate": 0,
+          "opens": 1,
+          "closes": 1,
+          "saveState": 6,
+          "restoreState": 5,
+          "isEOF": 1,
+          "numReads": 162,
+          "inputStage": {
+           "stage": "ixseek",
+           "planNodeId": 1,
+           "nReturned": 162,
+           "executionTimeMillisEstimate": 0,
+           "opens": 1,
+           "closes": 1,
+           "saveState": 6,
+           "restoreState": 5,
+           "isEOF": 1,
+           "indexName": "sb_status_qty",
+           "keysExamined": 162,
+           "seeks": 1,
+           "numReads": 163,
+           "indexKeySlot": 3,
+           "recordIdSlot": 1,
+           "snapshotIdSlot": 4,
+           "indexIdentSlot": 2,
+           "outputSlots": [],
+           "indexKeysToInclude": "00000000000000000000000000000000",
+           "seekKeyLow": "KS(3C6163746976650029FE) ",
+           "seekKeyHigh": "KS(3C6163746976650033FFFFFFFFFFFFFFFFFE) "
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 4
+  },
+  {
+   "$lookup": {
+    "from": "sales",
+    "as": "recent",
+    "let": {
+     "pid": "$_id"
+    },
+    "pipeline": [
+     {
+      "$match": {
+       "ts": {
+        "$gte": "2026-11-07 22:00:00",
+        "$lt": "2026-12-07 22:00:00"
+       }
+      }
+     },
+     {
+      "$match": {
+       "$expr": {
+        "$in": [
+         "$$pid",
+         "$lines.product_id"
+        ]
+       }
+      }
+     },
+     {
+      "$unwind": "$lines"
+     },
+     {
+      "$match": {
+       "$expr": {
+        "$eq": [
+         "$lines.product_id",
+         "$$pid"
+        ]
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": null,
+       "units": {
+        "$sum": "$lines.qty"
+       }
+      }
+     }
+    ]
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 800,
+   "totalDocsExamined": 138875,
+   "totalKeysExamined": 138875,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "sales_ts"
+   ]
+  },
+  {
+   "$set": {
+    "units_sold_recent": {
+     "$ifNull": [
+      {
+       "$first": [
+        "$recent.units"
+       ]
+      },
+      {
+       "$const": 0
+      }
+     ]
+    },
+    "days_to_expiry": {
+     "$cond": [
+      {
+       "$ne": [
+        {
+         "$type": [
+          "$nearest_expiry"
+         ]
+        },
+        {
+         "$const": "date"
+        }
+       ]
+      },
+      {
+       "$const": null
+      },
+      {
+       "$dateDiff": {
+        "startDate": {
+         "$const": "2026-12-07 00:00:00"
+        },
+        "endDate": "$nearest_expiry",
+        "unit": {
+         "$const": "day"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 800
+  },
+  {
+   "$set": {
+    "reason": {
+     "$switch": {
+      "branches": [
+       {
+        "case": {
+         "$and": [
+          {
+           "$ne": [
+            "$days_to_expiry",
+            {
+             "$const": null
+            }
+           ]
+          },
+          {
+           "$lte": [
+            "$days_to_expiry",
+            {
+             "$const": 30
+            }
+           ]
+          },
+          {
+           "$eq": [
+            "$units_sold_recent",
+            {
+             "$const": 0
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "expiring_and_not_moving"
+        }
+       },
+       {
+        "case": {
+         "$and": [
+          {
+           "$ne": [
+            "$days_to_expiry",
+            {
+             "$const": null
+            }
+           ]
+          },
+          {
+           "$lte": [
+            "$days_to_expiry",
+            {
+             "$const": 30
+            }
+           ]
+          }
+         ]
+        },
+        "then": {
+         "$const": "near_expiry"
+        }
+       },
+       {
+        "case": {
+         "$eq": [
+          "$units_sold_recent",
+          {
+           "$const": 0
+          }
+         ]
+        },
+        "then": {
+         "$const": "not_moving"
+        }
+       }
+      ],
+      "default": {
+       "$const": null
+      }
+     }
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 800
+  },
+  {
+   "$match": {
+    "reason": {
+     "$not": {
+      "$eq": null
+     }
+    }
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 800
+  },
+  {
+   "$lookup": {
+    "from": "products",
+    "as": "p",
+    "localField": "_id",
+    "foreignField": "_id"
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 805,
+   "totalDocsExamined": 18,
+   "totalKeysExamined": 18,
+   "collectionScans": 0,
+   "indexesUsed": [
+    "_id_"
+   ]
+  },
+  {
+   "$set": {
+    "name": {
+     "$first": [
+      "$p.name.en"
+     ]
+    },
+    "category": {
+     "$first": [
+      "$p.category_code"
+     ]
+    }
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 805
+  },
+  {
+   "$sort": {
+    "sortKey": {
+     "stock_value_at_cost": -1,
+     "_id": 1
+    }
+   },
+   "totalDataSizeSortedBytesEstimate": 36833,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledBytes": 0,
+   "spilledRecords": 0,
+   "spilledDataStorageSize": 0,
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 805,
+   "peakTrackedMemBytes": 36833
+  },
+  {
+   "$project": {
+    "recent": false,
+    "p": false,
+    "_id": true
+   },
+   "nReturned": 18,
+   "executionTimeMillisEstimate": 805
+  }
+ ],
+ "queryShapeHash": "BEEBEBFF2EFAEBAC995969713115DAFCFDA082847CF27676FDD856A0246D612C",
+ "peakTrackedMemBytes": 15394,
+ "serverInfo": {
+  "host": "PC",
+  "port": 27017,
+  "version": "8.3.11",
+  "gitVersion": "b8b83d6e6e1aed495578ad8c6f9234ad329c9955"
+ },
+ "serverParameters": {
+  "internalQueryFacetBufferSizeBytes": 104857600,
+  "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+  "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+  "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+  "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+  "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+  "internalQueryProhibitBlockingMergeOnMongoS": 0,
+  "internalQueryMaxAddToSetBytes": 104857600,
+  "internalQueryFrameworkControl": "trySbeRestricted",
+  "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+ },
+ "command": {
+  "aggregate": "stock_batches",
+  "pipeline": [
+   {
+    "$match": {
+     "status": "active",
+     "qty_on_hand": {
+      "$gt": 0
+     }
+    }
+   },
+   {
+    "$group": {
+     "_id": "$product_id",
+     "on_hand": {
+      "$sum": "$qty_on_hand"
+     },
+     "stock_value_at_cost": {
+      "$sum": {
+       "$multiply": [
+        "$qty_on_hand",
+        "$unit_cost"
+       ]
+      }
+     },
+     "nearest_expiry": {
+      "$min": "$expiry_date"
+     },
+     "supplier_code": {
+      "$first": "$supplier_code"
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "sales",
+     "let": {
+      "pid": "$_id"
+     },
+     "pipeline": [
+      {
+       "$match": {
+        "ts": {
+         "$gte": "2026-11-07 22:00:00",
+         "$lt": "2026-12-07 22:00:00"
+        }
+       }
+      },
+      {
+       "$match": {
+        "$expr": {
+         "$in": [
+          "$$pid",
+          "$lines.product_id"
+         ]
+        }
+       }
+      },
+      {
+       "$unwind": "$lines"
+      },
+      {
+       "$match": {
+        "$expr": {
+         "$eq": [
+          "$lines.product_id",
+          "$$pid"
+         ]
+        }
+       }
+      },
+      {
+       "$group": {
+        "_id": null,
+        "units": {
+         "$sum": "$lines.qty"
+        }
+       }
+      }
+     ],
+     "as": "recent"
+    }
+   },
+   {
+    "$set": {
+     "units_sold_recent": {
+      "$ifNull": [
+       {
+        "$first": "$recent.units"
+       },
+       0
+      ]
+     },
+     "days_to_expiry": {
+      "$cond": [
+       {
+        "$ne": [
+         {
+          "$type": "$nearest_expiry"
+         },
+         "date"
+        ]
+       },
+       null,
+       {
+        "$dateDiff": {
+         "startDate": "2026-12-07 00:00:00",
+         "endDate": "$nearest_expiry",
+         "unit": "day"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "$set": {
+     "reason": {
+      "$switch": {
+       "branches": [
+        {
+         "case": {
+          "$and": [
+           {
+            "$ne": [
+             "$days_to_expiry",
+             null
+            ]
+           },
+           {
+            "$lte": [
+             "$days_to_expiry",
+             30
+            ]
+           },
+           {
+            "$eq": [
+             "$units_sold_recent",
+             0
+            ]
+           }
+          ]
+         },
+         "then": "expiring_and_not_moving"
+        },
+        {
+         "case": {
+          "$and": [
+           {
+            "$ne": [
+             "$days_to_expiry",
+             null
+            ]
+           },
+           {
+            "$lte": [
+             "$days_to_expiry",
+             30
+            ]
+           }
+          ]
+         },
+         "then": "near_expiry"
+        },
+        {
+         "case": {
+          "$eq": [
+           "$units_sold_recent",
+           0
+          ]
+         },
+         "then": "not_moving"
+        }
+       ],
+       "default": null
+      }
+     }
+    }
+   },
+   {
+    "$match": {
+     "reason": {
+      "$ne": null
+     }
+    }
+   },
+   {
+    "$lookup": {
+     "from": "products",
+     "localField": "_id",
+     "foreignField": "_id",
+     "as": "p"
+    }
+   },
+   {
+    "$set": {
+     "name": {
+      "$first": "$p.name.en"
+     },
+     "category": {
+      "$first": "$p.category_code"
+     }
+    }
+   },
+   {
+    "$sort": {
+     "stock_value_at_cost": -1,
+     "_id": 1
+    }
+   },
+   {
+    "$project": {
+     "recent": 0,
+     "p": 0
+    }
+   }
+  ],
+  "cursor": {},
+  "$db": "ads3102"
+ },
+ "ok": 1.0
+}
