@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 
 BASE = Path(__file__).parent
 XLSX_PATH = BASE / "data" / "market_data.xlsx"
-MONGO_URI = "mongodb://localhost:27017"
+MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = "ads3102"
 
 WEEK_START = "2026-12-01"   # ASSUMED (A01)
